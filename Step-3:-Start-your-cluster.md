@@ -1,1 +1,29 @@
-Step 3: Start your cluster
+## Overview
+
+After your jobs have been submitted to the queue, it is time to start your cluster.  Once you have configured your spot fleet request per the instructions below, you may run
+`python run.py startCluster files/exampleFleet.json` 
+
+When you enter this command, the following things will happen (in this order):
+
+* Your spot fleet request will be sent to AWS.  Depending on their capacity and the price that you bid, it can take anywhere from a couple of minutes to several hours for your machines to be ready.
+* Distributed-CellProfiler will create the APP_NAMESpotFleetRequestId.json file, which will allow you to [[start your progress monitor|Step-4:-Monitor-your-job's-progress]] even before your spot fleet is ready.  This will allow you to walk away and just let things run even if your spot fleet won't be ready for some time.
+
+Once the spot fleet is ready:
+
+* Distributed-CellProfiler will create the log groups (if they don't already exist) for your log streams to go in.  
+* Distributed-CellProfiler will ask AWS to place Docker containers onto the instances in your spot fleet.  Your job will begin shortly!
+
+***
+## Configuring your spot fleet request
+Definition of many of these terms and explanations of many of the individual conifguration paramaters of spot fleets are covered [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet.html) and [here](http://docs.aws.amazon.com/cli/latest/reference/ec2/request-spot-fleet.html).  
+You may also configure your spot fleet request through Amazon's web interface and simply download the JSON file at the "review" page to generate the configuration file you want, though we do not recommend this as Distributed-CellProfiler assumes a certain fleet request structure and has only been tested on certain Amazon ami's.  Looking at the output of this automatically generated spot fleet request can be useful though for obtaining values like your VPC's subnet and security groups, as well the arn ID's of your roles.
+
+Among the parameters you should/must update:
+
+* **The IamFleetRole, IamInstanceProfile, KeyName, SubnetId, and Groups:** These are account specific and you will have configure these based on the [[previous setup work that you did|Before-you-get-started:-setting-up]].  Once you've created your first complete spot fleet request, you can save a copy as a local template so that you don't have to look these up every time.
+
+* **TargetCapacity:**  How many instances do you want?  
+* **InstanceType:** What type of instances do you want?
+**Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up paying for computers you aren't fully utilizing.
+
+* **SpotPrice:** What's the maximum amount per hour you're willing to pay for these instances?  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home)
