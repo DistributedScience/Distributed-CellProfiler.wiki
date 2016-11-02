@@ -43,9 +43,13 @@ These are settings that will allow your instances to be configured correctly and
 
 ### LOG GROUP INFORMATION
 
-* **LOG_GROUP_NAME:** The name to give the log group that will monitor the progress of your 
+* **LOG_GROUP_NAME:** The name to give the log group that will monitor the progress of your jobs and allow you to check performance or look for problems after the fact.  
 
 ### REDUNDANCY CHECKS
 
-* **CHECK_IF_DONE_BOOL:**
-* **EXPECTED_NUMBER_FILES:**
+If an analysis fails partway through (due to some of the files being in the wrong place, an AWS outage, a machine crash, etc), setting this to 'True' this allows you to resubmit the whole analysis but only reprocess jobs that haven't already been done. This saves you from having to try to parse exactly which jobs succeeded vs failed or from having to pay to rerun the entire analysis.  If Distributed-CellProfiler determines the correct number of files are already in the output folder it will designate that job as completed and move onto the next one.
+
+If you actually do want to overwrite files that were previously generated (such as when you have improved a pipeline and no longer want the output of the old version), set this to 'False' to process jobs whether or not there are already files in the output folder.
+
+* **CHECK_IF_DONE_BOOL:**  Whether or not to check the output folder before proceeding.  Currently must be 'True', case-insensitivity has been added in master and will be folded into the next build of the Docker.
+* **EXPECTED_NUMBER_FILES:**  How many files need to be in the output folder in order to mark a job as completed.
