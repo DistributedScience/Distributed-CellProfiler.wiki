@@ -2,16 +2,20 @@ Distributed-CellProfiler is designed to be run from a small Linux instance (Can 
 
 # Current setup instructions:
 
-## On your local machine:
+## Somewhere...
+* Create an SSH key - Does this need to be explicitly associated to AWS in some way?  Is best practice to make one just for this purpose or to use one of your own? Etc.
+
+## On your machine to launch jobs:
 * Git clone this repository
 * Install awscli (How?)
 * Install S3FS (optional? Other than it being nice to be able to see inside the bucket, is this needed?)
 * Install fabric
 * Install python
+* Put your ssh key in the right place
 * Anything else?
 
 ## On AWS
 * Create a bucket and upload your images to it
 * Create a VPC, and at least one public subnet
-* Create an access role with appropriate permissions (AmazonS3FullAccess, CloudWatchFullAccess,CloudWatchActionEC2Access,AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
+* Create an access role with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess,CloudWatchActionEC2Access,AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
 * Anything else?
