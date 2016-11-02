@@ -1,14 +1,51 @@
-# Step 1: Configuration
-
-The first step in setting up any job is editing the values in the config.py file
+The first step in setting up any job is editing the values in the config.py file.  Once the config file is created, simply type `fab setup` to set up your resources based on the configurations you've specified.
 
 ***
 
-* APP_NAME: This will be used to tie your clusters, tasks, services, logs, and alarms together.  It need not be unique, but it should be descriptive enough that you can tell which job is which if you're running multiple analyses (ie "NuclearSegmentation_Drosophila" is better than "CellProfiler")
+* **APP_NAME:** This will be used to tie your clusters, tasks, services, logs, and alarms together.  It need not be unique, but it should be descriptive enough that you can tell jobs apart if you're running multiple analyses (ie "NuclearSegmentation_Drosophila" is better than "CellProfiler")
 
 
 ***
 
-* DOCKERHUB_TAG - This is the encapsulated version of Distributed-CellProfiler your analyses will be running- the default listed here runs the current CellProfiler stable 2.2.0, though we hope to be able to add more CellProfiler versions in the future.  See Advanced configuration for information on creating your own version of Distributed-CellProfiler.
+* **DOCKERHUB_TAG:** This is the encapsulated version of Distributed-CellProfiler your analyses will be running- the default listed in the unedited config.py file runs the current CellProfiler stable 2.2.0, though we hope to be able to add more CellProfiler versions in the future.  See [[Advanced configuration|Advanced-configuration:-adapting-Distributed-CellProfiler-to-suit-your-needs-better]] for information on creating your own version of the Distributed-CellProfiler Docker container.
 
 ***
+
+### AWS GENERAL SETTINGS
+These are settings that will allow your instances to be configured correctly and access the resources they need- see [[Setting up|Before-you-get-started:-setting-up]] for more information.
+
+***
+
+### EC2 AND ECS INFORMATION
+
+* **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like- currently this must be done outside of Distributed-CellProfiler through the command line interface or web interface.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
+* **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster
+* **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
+* **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you want roughly 10*TASKS_PER_MACHINE if you are running more than 2 tasks per machine.
+
+***
+
+### DOCKER INSTANCE RUNNING ENVIRONMENT
+* **DOCKER_CORES:** How many copies of CellProfiler to run in each Docker container.
+* **CPU_SHARES:** How many CPUs each Docker container may have.
+* **MEMORY:** How much memory each Docker container may have.
+* **SECONDS_TO_START:** The time each Docker core will wait before it starts another copy of CellProfiler.  This can safely be set to 0 for pipelines that don't require much memory or execute quickly; for slower and/or more memory intensive pipelines we advise you to space them out by roughly the length of your most memory intensive step to make sure CellProfiler doesn't crash due to lack of memory.
+
+***
+
+### SQS QUEUE INFORMATION
+
+* **SQS_QUEUE_NAME:** The name of the queue where all of your jobs will be sent.
+* **SQS_MESSAGE_VISIBILITY:**  How long each job is hidden from view before being allowed to be tried again.  We recommend setting this to slightly longer than the average amount of time it takes an individual job to process- if you set it too short, you may waste resources doing the same job multiple times; if you set it too long, your machines may have to wait around for a job that was sent to a stalled or  
+* **SQS_DEAD_LETTER_QUEUE:** The name of the queue to send jobs to if they fail to process correctly multiple times; this keeps a single bad job (such as one where a single file has been corrupted) from keeping your cluster active indefinitely.  See [[Setting up|Before-you-get-started:-setting-up]] for more information.
+
+***
+
+### LOG GROUP INFORMATION
+
+* **LOG_GROUP_NAME:** The name to give the log group that will monitor the progress of your 
+
+### REDUNDANCY CHECKS
+
+* **CHECK_IF_DONE_BOOL:**
+* **EXPECTED_NUMBER_FILES:**
