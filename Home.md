@@ -4,10 +4,10 @@ Run encapsulated docker containers with CellProfiler in the Amazon Web Services 
 
 This code is an example of how to use AWS distributed infrastructure for running CellProfiler. The configuration of the AWS resources is done using fabric. The worker is written in Python and is encapsulated in a docker container. There are four AWS components that are needed to run distributed jobs:
 
-*An SQS queue
-*An ECS cluster
-*An S3 bucket
-*A spot fleet of EC2 instances
+* An SQS queue
+* An ECS cluster
+* An S3 bucket
+* A spot fleet of EC2 instances
 
 All of them can be managed through the AWS Management Console. However, this code helps to get started quickly and run a job autonomously if all the configuration is correct. The code includes a fabric script that links all these components and prepares the infrastructure to run a distributed job. When the job is completed, the code is also able to stop resources and clean up components.
 
