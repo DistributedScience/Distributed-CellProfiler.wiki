@@ -17,6 +17,7 @@ Distributed-CellProfiler is designed to be run from a small Linux instance (Can 
 ## On AWS
 * Create a bucket and upload your images to it
 * Create a VPC, and at least one public subnet
-* Create an access role with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess,CloudWatchActionEC2Access,AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
+* Create an ecsInstanceRole with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess,CloudWatchActionEC2Access,AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
+* Create an aws-ec2-spot-fleet-role with appropriate permissions (just needs AmazonEC2SpotFleetRole)
 * Create an SQS queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue)
 * Anything else?
