@@ -2,7 +2,7 @@
 
 Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will keep an eye on a few things for you at this point without doing anything else.
 
-* Name each instance according to your APP_NAME, so that you can easily find your instances if you want to look at the instance metrics on the Running Instances section of the [EC2 web interface](https://console.aws.amazon.com/ec2/v2/home).
+* Each instance is labeled with your APP_NAME, so that you can easily find your instances if you want to look at the instance metrics on the Running Instances section of the [EC2 web interface](https://console.aws.amazon.com/ec2/v2/home) to monitor performance.
 
 * You can also look at the whole-cluster CPU and memory usage statistics related to your APP_NAME in the [ECS web interface](https://console.aws.amazon.com/ecs/home).   
 
@@ -10,7 +10,7 @@ Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will
 
 * Each individual job processed will create a log, and each Docker container will also create a log that will monitor CPU, memory, and disk usage.  
 
-If you run the monitor though via `python run.py monitor files/APP_NAMESpotFleetRequestId.json` , Distributed-CellProfiler can be even more helpful.
+If you run the monitor script via `python run.py monitor files/APP_NAMESpotFleetRequestId.json` , Distributed-CellProfiler can be even more helpful.
 
 (**Note:** You should run the monitor inside [Screen](https://www.gnu.org/software/screen/), [tmux](https://tmux.github.io/), or another comparable service to keep a network disconnection from killing your monitor; this is particularly critical on jobs that may run for multiple days.)
 
