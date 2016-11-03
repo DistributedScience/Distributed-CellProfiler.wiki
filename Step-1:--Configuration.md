@@ -49,6 +49,8 @@ These are settings that will allow your instances to be configured correctly and
 
 * **LOG_GROUP_NAME:** The name to give the log group that will monitor the progress of your jobs and allow you to check performance or look for problems after the fact.  
 
+***
+
 ### REDUNDANCY CHECKS
 
 If an analysis fails partway through (due to some of the files being in the wrong place, an AWS outage, a machine crash, etc), setting this to 'True' this allows you to resubmit the whole analysis but only reprocess jobs that haven't already been done. This saves you from having to try to parse exactly which jobs succeeded vs failed or from having to pay to rerun the entire analysis.  If Distributed-CellProfiler determines the correct number of files are already in the output folder it will designate that job as completed and move onto the next one.
