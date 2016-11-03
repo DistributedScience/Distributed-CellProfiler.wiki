@@ -25,7 +25,7 @@
 # How do I determine my configuration?
 
 * To some degree, it's trial and error.  
-    * Looking at the resources CellProfiler uses when it runs your images locally can give you a sense of roughly how much hard drive and memory space each image requires, which can help you determine your group size.  
+    * Looking at the resources CellProfiler uses on your local computer when it runs your images can give you a sense of roughly how much hard drive and memory space each image requires, which can help you determine your group size and what machines to use.  
     * Prices of different machine sizes fluctuate, so the choice of which type of machines to use in your spot fleet is best determined at the time you run it. How long a job takes to run and how quickly you need the data may also affect how much you're willing to bid for any given machine. 
     * Running a few large Docker containers (as opposed to many small ones) increases the amount of memory all the copies of CellProfiler are sharing, decreasing the likelihood you'll run out of memory if you stagger your job starts, but means you're at a greater risk of of running out of hard disk space.  
 
