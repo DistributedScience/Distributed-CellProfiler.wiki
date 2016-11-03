@@ -1,7 +1,7 @@
 ## Overview
 
 After your jobs have been submitted to the queue, it is time to start your cluster.  Once you have configured your spot fleet request per the instructions below, you may run
-`python run.py startCluster files/exampleFleet.json` 
+`python run.py startCluster files/{YourFleetFile}.json` 
 
 When you enter this command, the following things will happen (in this order):
 
