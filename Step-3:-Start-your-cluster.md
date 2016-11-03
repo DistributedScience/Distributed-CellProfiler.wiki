@@ -22,8 +22,8 @@ Among the parameters you should/must update:
 
 * **The IamFleetRole, IamInstanceProfile, KeyName, SubnetId, and Groups:** These are account specific and you will have configure these based on the [[previous setup work that you did|Before-you-get-started:-setting-up]].  Once you've created your first complete spot fleet request, you can save a copy as a local template so that you don't have to look these up every time.
 
-* **TargetCapacity:**  How many instances do you want?  
-* **InstanceType:** What type of instances do you want?
+* **TargetCapacity:**  The number of instances you want.  
+* **InstanceType:** The type of instances you want.
 **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up paying for computers you aren't fully utilizing.
 
-* **SpotPrice:** What's the maximum amount per hour you're willing to pay for these instances?  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.
+* **SpotPrice:** The maximum price per hour you're willing to pay for each instance.  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.
