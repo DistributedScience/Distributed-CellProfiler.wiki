@@ -26,4 +26,4 @@ Among the parameters you should/must update:
 * **InstanceType:** What type of instances do you want?
 **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up paying for computers you aren't fully utilizing.
 
-* **SpotPrice:** What's the maximum amount per hour you're willing to pay for these instances?  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home)
+* **SpotPrice:** What's the maximum amount per hour you're willing to pay for these instances?  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.
