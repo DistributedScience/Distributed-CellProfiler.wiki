@@ -2,7 +2,7 @@
 
 * Distributed-CellProfiler is a series of scripts designed to help you run CellProfiler on [Amazon Web Services](https://aws.amazon.com/) using AWS's file storage and computing systems.  
 
-    * Images and pipelines are stored in S3 buckets
+    * Images and pipelines are stored in S3 buckets.
 
     * CellProfiler is run on "SpotFleets" of computers (or "instances") in the cloud.   
 
