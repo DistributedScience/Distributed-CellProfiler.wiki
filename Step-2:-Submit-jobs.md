@@ -1,1 +1,35 @@
-# Step 2: Submit jobs
+## Overview
+
+Distributed-CellProfiler works by breaking your analysis into a series of smaller jobs based on the metadata and groupings you've specified in your pipeline.  The choice of how to group your images is largely dependent on the details of your experiment- for example, pipelines to create [illumination correction functions](http://onlinelibrary.wiley.com/doi/10.1111/jmi.12178/full) are usually run on a per-plate basis, while pipelines with a large number of memory intensive measurement steps such as [CellPainting](http://www.nature.com/nprot/journal/v11/n9/full/nprot.2016.105.html) are grouped based on plate, well, and site so that each node only analyzes one site at a time.  
+
+Once you've decided on a grouping, you're ready to start configuring your job file. Once your job file is configured, simply use `python run.py submitJob files/{YourJobFile}.json` to send all the jobs to the SQS queue [[specified in your config file|Step-1:--Configuration]]. 
+
+***
+
+**Distributed-CellProfiler only works for pipelines with extracted metadata and specified groupings and which use the LoadData module**, though we hope to add support for file-lists in the future. See [this page](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment) for more information about running CellProfiler headless with file-lists vs LoadData CSVs.  
+
+Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image sites can begin to suffer from decreased performance; breaking such experiments down into a number of smaller CSVs may increase your processing throughput.  
+
+***
+
+## Configuring your job file 
+
+* **pipeline:** The path to your pipeline file
+* **data_file:** The path to your CSV.  At a minimum, this CSV should contain PathName_{NameOfChannel} and FileName_{NameOfChannel} columns for each of your channels, as well as Metadata_{PieceOfMetadata} for each kind of metadata being used to group your image sets.  You can create this CSV yourself via your favorite scripting language or by using the Images, Metadata, and NamesAndTypes modules in CellProfiler to generate image sets then using the Export->Image Set Listing command.  
+* **input:** The path to your default input directory.  This is not necessary for every pipeline but can be helpful when non-image files are needed in the pipeline (such as a text file containing quality control rules for the FlagImage module).
+* **output:** The output directory you'd like your files placed in.
+* **groups:** The list of all the groups of images you'd like to process.  For large numbers of groups, it may be helpful to create this list separately as a txt file you can then append into the jobs JSON file.  You may create this yourself in your favorite scripting language, but we've provided two additional tools to help you create and format this list:
+    * batches.sh allows you to provide a list of all the individual metadata components (plates, columns, rows, etc); it then uses [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html) to create a formatted text file with all the possible combinations.  This approach is best when you have a large number of groups and the group structure is uniform.
+
+      Example: for a 3-96 well plate experiment where one is grouping by Plate and Well one would edit batches.sh to read:     
+
+        ```parallel echo '{\"Metadata\": \"Metadata_Plate={1},Metadata_Well={2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt``` 
+      
+    * ManualMetadata.py takes a CSV and a list of metadata to group by and creates a text file containing the formatted list of all of the metadata groupings present in that particular CSV.  This approach works well for cases where the experiment structure is irregular (ie row B has cells in columns 2-11 but row C has cells in 1-12) but requires access to the CSV so may not be suitable when there are many CSVs or when the CSV is not present on the computer submitting the jobs to the queue.
+
+      Example: 
+      
+      ```$ python ManualMetadata.py pathtocsv/csvfile.csv "['Metadata_Plate','Metadata_Well']"```
+
+    
+
