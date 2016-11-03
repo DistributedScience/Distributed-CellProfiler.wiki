@@ -20,4 +20,4 @@
 
 # What does this look like? 
 
-![Distributed-CellProfiler](https://drive.google.com/file/d/0B2gufhfpw-ggZWRXQ1J0Zl9KenM/view?usp=sharing)
+![Distributed-CellProfiler](images/DistributedCellProfiler.jpg)
