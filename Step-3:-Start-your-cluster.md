@@ -24,6 +24,7 @@ Among the parameters you should/must update:
 
 * **TargetCapacity:**  The number of instances you want.  
 * **InstanceType:** The type of instances you want.
-**Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
+
+    **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
 
 * **SpotPrice:** The maximum price per hour you're willing to pay for each instance.  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.  If your jobs complete quickly and/or you don't need the data immediately you can reduce your bid accordingly; jobs that may take many hours to finish or that you need results from immediately may justify a higher bid.
