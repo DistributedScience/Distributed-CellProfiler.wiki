@@ -2,6 +2,8 @@
 
 The first step in setting up any job is editing the values in the config.py file.  Once the config file is created, simply type `fab setup` to set up your resources based on the configurations you've specified.
 
+***
+
 ## Components of the config file
 
 * **APP_NAME:** This will be used to tie your clusters, tasks, services, logs, and alarms together.  It need not be unique, but it should be descriptive enough that you can tell jobs apart if you're running multiple analyses (ie "NuclearSegmentation_Drosophila" is better than "CellProfiler")
