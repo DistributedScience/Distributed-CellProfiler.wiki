@@ -1,1 +1,40 @@
-Step 4: Monitor your job's progress
+## Overview
+
+Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will keep an eye on a few things for you at this point without doing anything else.
+
+* Name each instance according to your APP_NAME, so that you can easily find your instances if you want to look at the instance metrics on the Running Instances section of the [EC2 web interface](https://console.aws.amazon.com/ec2/v2/home).
+
+* You can also look at the whole-cluster CPU and memory usage statistics related to your APP_NAME in the [ECS web interface](https://console.aws.amazon.com/ecs/home).   
+
+* Each instance will have an alarm placed on it so that if an instance crash causes CPU usage to dip below 1% for 15 consecutive minutes, the machine will be automatically terminated and a new one will take its place.
+
+* Each individual job processed will create a log, and each Docker container will also create a log that will monitor CPU, memory, and disk usage.  
+
+If you run the monitor though via `python run.py monitor files/APP_NAMESpotFleetRequestId.json` , Distributed-CellProfiler can be even more helpful.
+
+(**Note:** You should run the monitor inside [Screen](https://www.gnu.org/software/screen/), [tmux](https://tmux.github.io/), or other comparable service to keep disconnection from killing your monitor.)
+
+***
+
+## Monitor functions
+
+### While your analysis is running
+
+* Checks your queue once per minute to see how many jobs are currently processing and how many remain to be processed.
+
+* Once per day, it deletes the alarms for any instances that have been terminated in the last 24 hours (because of spot prices rising above your maximum bid, machine crashes, etc).
+
+### When the number of jobs in your queue goes to 0
+
+* Downscales the ECS service associated with your APP_NAME.
+
+* Deletes all the alarms associated with your spot fleet (both the currently running and the previously terminated instances).
+
+* Shuts down your spot fleet to keep you from incurring charges after your analysis is over.
+
+* Gets rid of the queue, service, and task definition created for this analysis.
+
+* Exports all the logs from your analysis onto your S3 bucket.
+
+
+Happy analyzing!
