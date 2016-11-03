@@ -21,3 +21,20 @@
 # What does this look like? 
 
 ![Distributed-CellProfiler](images/DistributedCellProfiler.jpg)
+
+# How do I determine my configuration?
+
+* To some degree, it's trial and error.  
+    * Looking at the resources CellProfiler uses when it runs your images locally can give you a sense of roughly how much hard drive and memory space each image requires, which can help you determine your group size.  
+    * Prices of different machine sizes fluctuate, so the choice of which type of machines to use in your spot fleet is best determined at the time you run it. How long a job takes to run and how quickly you need the data may also affect how much you're willing to bid for any given machine. 
+    * Running a few large Docker containers (as opposed to many small ones) increases the amount of memory all the copies of CellProfiler are sharing, decreasing the likelihood you'll run out of memory if you stagger your job starts, but means you're at a greater risk of of running out of hard disk space.  
+
+* Keep an eye on all of the logs the first few times you run any pipeline, and you'll get a sense of whether your resources are being utilized well or if you need to do more tweaking.
+
+# Can I contribute code to Distributed-CellProfiler?
+
+* Feel free!  We're always looking for ways to improve.
+
+# Who made this?
+
+* Distributed-CellProfiler is a project from the [Carpenter Lab](https://personal.broadinstitute.org/anne/index.html) at the Broad Institute in Cambridge, MA, USA.  
