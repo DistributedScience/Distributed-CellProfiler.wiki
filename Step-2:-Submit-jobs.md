@@ -14,7 +14,7 @@ Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image s
 
 ## Configuring your job file 
 
-* **pipeline:** The path to your pipeline file
+* **pipeline:** The path to your pipeline file.
 * **data_file:** The path to your CSV.  At a minimum, this CSV should contain PathName_{NameOfChannel} and FileName_{NameOfChannel} columns for each of your channels, as well as Metadata_{PieceOfMetadata} for each kind of metadata being used to group your image sets.  You can create this CSV yourself via your favorite scripting language or by using the Images, Metadata, and NamesAndTypes modules in CellProfiler to generate image sets then using the Export->Image Set Listing command.  
 * **input:** The path to your default input directory.  This is not necessary for every pipeline but can be helpful when non-image files are needed in the pipeline (such as a text file containing quality control rules for the FlagImage module).
 * **output:** The output directory you'd like your files placed in.
