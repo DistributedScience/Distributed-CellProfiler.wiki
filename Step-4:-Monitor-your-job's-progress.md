@@ -12,7 +12,7 @@ Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will
 
 If you run the monitor though via `python run.py monitor files/APP_NAMESpotFleetRequestId.json` , Distributed-CellProfiler can be even more helpful.
 
-(**Note:** You should run the monitor inside [Screen](https://www.gnu.org/software/screen/), [tmux](https://tmux.github.io/), or other comparable service to keep disconnection from killing your monitor.)
+(**Note:** You should run the monitor inside [Screen](https://www.gnu.org/software/screen/), [tmux](https://tmux.github.io/), or another comparable service to keep a network disconnection from killing your monitor; this is particularly critical on jobs that may run for multiple days.)
 
 ***
 
@@ -36,5 +36,6 @@ If you run the monitor though via `python run.py monitor files/APP_NAMESpotFleet
 
 * Exports all the logs from your analysis onto your S3 bucket.
 
+***
 
 Happy analyzing!
