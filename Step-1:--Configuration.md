@@ -6,7 +6,7 @@ The first step in setting up any job is editing the values in the config.py file
 
 ## Components of the config file
 
-* **APP_NAME:** This will be used to tie your clusters, tasks, services, logs, and alarms together.  It need not be unique, but it should be descriptive enough that you can tell jobs apart if you're running multiple analyses (ie "NuclearSegmentation_Drosophila" is better than "CellProfiler")
+* **APP_NAME:** This will be used to tie your clusters, tasks, services, logs, and alarms together.  It need not be unique, but it should be descriptive enough that you can tell jobs apart if you're running multiple analyses (ie "NuclearSegmentation_Drosophila" is better than "CellProfiler").
 
 
 ***
@@ -23,7 +23,7 @@ These are settings that will allow your instances to be configured correctly and
 ### EC2 AND ECS INFORMATION
 
 * **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like- currently this must be done outside of Distributed-CellProfiler through the command line interface or web interface.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
-* **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster
+* **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster.
 * **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
 * **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you want roughly 10*TASKS_PER_MACHINE if you are running more than 2 tasks per machine.
 
@@ -40,7 +40,7 @@ These are settings that will allow your instances to be configured correctly and
 ### SQS QUEUE INFORMATION
 
 * **SQS_QUEUE_NAME:** The name of the queue where all of your jobs will be sent.
-* **SQS_MESSAGE_VISIBILITY:**  How long each job is hidden from view before being allowed to be tried again.  We recommend setting this to slightly longer than the average amount of time it takes an individual job to process- if you set it too short, you may waste resources doing the same job multiple times; if you set it too long, your machines may have to wait around for a job that was sent to a stalled or  
+* **SQS_MESSAGE_VISIBILITY:**  How long each job is hidden from view before being allowed to be tried again.  We recommend setting this to slightly longer than the average amount of time it takes an individual job to process- if you set it too short, you may waste resources doing the same job multiple times; if you set it too long, your instances may have to wait around a long while to access a job that was sent to an instance that stalled or has since been terminated.
 * **SQS_DEAD_LETTER_QUEUE:** The name of the queue to send jobs to if they fail to process correctly multiple times; this keeps a single bad job (such as one where a single file has been corrupted) from keeping your cluster active indefinitely.  See [[Setting up|Before-you-get-started:-setting-up]] for more information.
 
 ***
