@@ -6,7 +6,7 @@ After your jobs have been submitted to the queue, it is time to start your clust
 When you enter this command, the following things will happen (in this order):
 
 * Your spot fleet request will be sent to AWS.  Depending on their capacity and the price that you bid, it can take anywhere from a couple of minutes to several hours for your machines to be ready.
-* Distributed-CellProfiler will create the APP_NAMESpotFleetRequestId.json file, which will allow you to [[start your progress monitor|Step-4:-Monitor-your-job's-progress]] even before your spot fleet is ready.  This will allow you to walk away and just let things run even if your spot fleet won't be ready for some time.
+* Distributed-CellProfiler will create the APP_NAMESpotFleetRequestId.json file, which will allow you to [[start your progress monitor|Step-4:-Monitor-your-progress]] even before your spot fleet is ready.  This will allow you to walk away and just let things run even if your spot fleet won't be ready for some time.
 
 Once the spot fleet is ready:
 
