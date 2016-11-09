@@ -23,7 +23,7 @@ You will need the scripts in Distributed-CellProfiler locally available in your 
     git pull
 </pre>
 
-## Python 2.7 or higher:
+## Python 2.7 or higher
 Most scripts are written in Python, so you need to make sure your control node runs it without trouble. The following instructions are useful to install Python in Ubuntu:
 
 <pre>
