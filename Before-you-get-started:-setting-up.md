@@ -9,7 +9,31 @@ Install the following packages in the control node.
 * aws-cli
 * Parallel (optional).
 
-# Current setup instructions:
+# Installation instructions:
+
+## Python:
+The following instructions are useful to install Python in Linux Ubuntu
+`
+sudo apt-get update
+sudo apt-get install build-essential checkinstall
+sudo apt-get install python python-dev python-setuptools python-dev build-essential
+sudo easy_install pip
+`
+
+## Fabric
+http://www.fabfile.org/installing.html
+sudo pip install fabric
+
+## Parallel
+sudo apt-get install parallel
+
+## AWS CLI
+http://docs.aws.amazon.com/cli/latest/userguide/installing.html
+sudo pip install awscli --ignore-installed six
+
+## Preconfigured Control Node AMI
+
+Instructions to find the AMI
 
 ## Somewhere...
 * Create an SSH key - Does this need to be explicitly associated to AWS in some way?  Is best practice to make one just for this purpose or to use one of your own? Etc.
