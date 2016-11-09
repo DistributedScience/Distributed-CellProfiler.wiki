@@ -16,6 +16,8 @@ The control node can be your local machine if it is configured properly, or it c
 You will need the scripts in Distributed-CellProfiler locally available in your control node.
 <pre>
     git clone https://github.com/jccaicedo/Distributed-CellProfiler.git
+    cd Distributed-CellProfiler/
+    git pull
 </pre>
 
 ## Python 2.7 or higher:
