@@ -52,17 +52,4 @@ Parallel is an optional tool that you can get installed in your control node for
 
 
 ## Preconfigured Control Node AMI
-
-Instructions to find the AMI
-
-## Somewhere...
-* Create an SSH key - Does this need to be explicitly associated to AWS in some way?  Is best practice to make one just for this purpose or to use one of your own? Etc.
-
-## On your machine to launch jobs:
-* Git clone this repository
-* Install awscli (How?)
-* Install S3FS (optional? Other than it being nice to be able to see inside the bucket, is this needed?)
-* Install fabric
-* Install python
-* Put your ssh key in the right place
-* Anything else?
+These tools can be installed in a preconfigured AMI that runs in AWS. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submit jobs, and does not have any special computational requirements.
