@@ -2,12 +2,13 @@ Distributed-CellProfiler runs many parallel jobs in EC2 instances that are autom
 
 # AWS Configuration
 
+The AWS resources involved in running Distributed-CellProfiler can be primarily configured using the [AWS Web Console](https://aws.amazon.com/console/). You need an active account configured to proceed. Login into your AWS account, and make sure the following list of resources is created:
+
 * Create a bucket and upload your images to it
 * Create a VPC, and at least one public subnet and the appropriate security groups
-* Create an ecsInstanceRole with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess,CloudWatchActionEC2Access,AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
+* Create an ecsInstanceRole with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess, CloudWatchActionEC2Access, AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
 * Create an aws-ec2-spot-fleet-role with appropriate permissions (just needs AmazonEC2SpotFleetRole)
 * Create an SQS queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue)
-* Anything else?
 
 # The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try in other operating systems too. Install the following packages in the control node.
