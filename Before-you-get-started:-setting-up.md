@@ -1,4 +1,13 @@
-Distributed-CellProfiler is designed to be run from a small Linux instance (Can people just do this from their own computers/terminals? Do we really even need this?  If so, machine and AMI selection instructions?)
+Distributed-CellProfiler runs many parallel jobs in EC2 instances that are automatically managed by ECS. To get jobs started, we need a control node to submit jobs and monitor progress. The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. This section discusses how to configure the control node, independently of it being your local computer or an EC2 instance in the cloud.
+
+# Requirements
+The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try in other operating systems.
+
+Install the following packages in the control node.
+* Python 2.7 or higher.
+* fab 
+* aws-cli
+* Parallel (optional).
 
 # Current setup instructions:
 
