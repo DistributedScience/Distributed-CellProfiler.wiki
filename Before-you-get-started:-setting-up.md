@@ -2,7 +2,9 @@ Distributed-CellProfiler runs many parallel jobs in EC2 instances that are autom
 
 # AWS Configuration
 
-The AWS resources involved in running Distributed-CellProfiler can be primarily configured using the [AWS Web Console](https://aws.amazon.com/console/). You need an active account configured to proceed. Login into your AWS account, and make sure the following list of resources is created:
+The AWS resources involved in running Distributed-CellProfiler can be primarily configured using the [AWS Web Console](https://aws.amazon.com/console/). The architecture of Distributed-CellProfiler is based in the _[worker pattern] (https://aws.amazon.com/blogs/compute/better-together-amazon-ecs-and-aws-lambda/)_ for distributed systems. We have adapted and simplified the architecture for high-throughput profiling using CellProfiler.
+
+You need an active account configured to proceed. Login into your AWS account, and make sure the following list of resources is created:
 
 * Create a bucket and upload your images to it
 * Create a VPC, and at least one public subnet and the appropriate security groups
