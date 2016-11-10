@@ -12,6 +12,8 @@ You need an active account configured to proceed. Login into your AWS account, a
 * Create an aws-ec2-spot-fleet-role with appropriate permissions (just needs AmazonEC2SpotFleetRole)
 * Create an SQS queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue)
 
+_TODO: add more details or links about how to configure these resources_
+
 # The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
@@ -59,3 +61,5 @@ Parallel is an optional tool that you can get installed in your control node for
 
 ## Preconfigured Control Node AMI
 These tools can be installed in a preconfigured AMI that runs in AWS. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements.
+
+_TODO: link the public control node if we decide to share it_
