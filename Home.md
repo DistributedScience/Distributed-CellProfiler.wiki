@@ -20,7 +20,7 @@
 
 # What does this look like? 
 
-![Distributed-CellProfiler](images/DistributedCellProfiler.jpg)
+![Distributed-CellProfiler](wiki/images/DistributedCellProfiler.jpg)
 
 # How do I determine my configuration?
 
