@@ -45,7 +45,11 @@ The command line interface is the main mode of interaction between the local nod
 
 <pre>
     sudo pip install awscli --ignore-installed six
+    sudo pip install --upgrade awscli
+    aws configure
 </pre>
+
+When running the last step, you will need to enter your AWS credentials.
 
 ## Parallel (optional)
 Parallel is an optional tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
