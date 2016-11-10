@@ -13,7 +13,7 @@ You need an active account configured to proceed. Login into your AWS account, a
 * Create an SQS queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue)
 
 # The Control Node
-The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try in other operating systems too. Install the following packages in the control node.
+The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
 ## Clone this repo
 You will need the scripts in Distributed-CellProfiler locally available in your control node.
