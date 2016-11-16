@@ -6,6 +6,9 @@ The AWS resources involved in running Distributed-CellProfiler can be primarily
 
 You need an active account configured to proceed. Login into your AWS account, and make sure the following list of resources is created:
 
+### Access keys
+* Get [security credentials](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for your account. Store your credentials in a safe place that you can access later.
+* You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.
 * Create a bucket and upload your images to it
 * Create a VPC, and at least one public subnet and the appropriate security groups
 * Create an ecsInstanceRole with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess, CloudWatchActionEC2Access, AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
