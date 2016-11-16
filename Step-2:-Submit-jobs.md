@@ -22,8 +22,9 @@ Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image s
     * batches.sh allows you to provide a list of all the individual metadata components (plates, columns, rows, etc); it then uses [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html) to create a formatted text file with all the possible combinations.  This approach is best when you have a large number of groups and the group structure is uniform.
 
       Example: for a 3-96 well plate experiment where one is grouping by Plate and Well one would edit batches.sh to read:     
-
-        `parallel echo '{\"Metadata\": \"Metadata_Plate={1},Metadata_Well={2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt` 
+<pre>
+        parallel echo '{\"Metadata\": \"Metadata_Plate={1},Metadata_Well={2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt
+</pre> 
       
     * ManualMetadata.py takes a CSV and a list of metadata to group by and creates a text file containing the formatted list of all of the metadata groupings present in that particular CSV.  This approach works well for cases where the experiment structure is irregular (ie row B has cells in columns 2-11 but row C has cells in 1-12) but requires access to the CSV so may not be suitable when there are many CSVs or when the CSV is not present on the computer submitting the jobs to the queue.
 
