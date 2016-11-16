@@ -1,23 +1,25 @@
 Distributed-CellProfiler runs many parallel jobs in EC2 instances that are automatically managed by ECS. To get jobs started, a control node to submit jobs and monitor progress is needed. This section describes what you need in AWS and in the control node to get started.
 
-# AWS Configuration
+# 1. AWS Configuration
 
-The AWS resources involved in running Distributed-CellProfiler can be primarily configured using the [AWS Web Console](https://aws.amazon.com/console/). The architecture of Distributed-CellProfiler is based in the _[worker pattern] (https://aws.amazon.com/blogs/compute/better-together-amazon-ecs-and-aws-lambda/)_ for distributed systems. We have adapted and simplified the architecture for high-throughput profiling using CellProfiler.
+The AWS resources involved in running Distributed-CellProfiler can be primarily configured using the [AWS Web Console](https://aws.amazon.com/console/). The architecture of Distributed-CellProfiler is based in the _[worker pattern] (https://aws.amazon.com/blogs/compute/better-together-amazon-ecs-and-aws-lambda/)_ for distributed systems. We have adapted and simplified that architecture for high-throughput profiling using CellProfiler.
 
 You need an active account configured to proceed. Login into your AWS account, and make sure the following list of resources is created:
 
 ### Access keys
 * Get [security credentials](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for your account. Store your credentials in a safe place that you can access later.
 * You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.
-* Create a bucket and upload your images to it
-* Create a VPC, and at least one public subnet and the appropriate security groups
-* Create an ecsInstanceRole with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess, CloudWatchActionEC2Access, AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
-* Create an aws-ec2-spot-fleet-role with appropriate permissions (just needs AmazonEC2SpotFleetRole)
-* Create an SQS queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue)
 
-_TODO: add more details or links about how to configure these resources_
+### Roles and permissions
+* [Create a VPC](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), and at least one public subnet and the appropriate security groups
+* [Create an ecsInstanceRole](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/instance_IAM_role.html) with appropriate permissions (An S3 bucket access policy CloudWatchFullAccess, CloudWatchActionEC2Access, AmazonEC2ContainerServiceforEC2Role policies, ec2.amazonaws.com as a Trusted Entity)
+* [Create an aws-ec2-spot-fleet-role](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-requests.html) with appropriate permissions (just needs AmazonEC2SpotFleetRole)
 
-# The Control Node
+### Primary Resources
+* [Create a bucket](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html) and upload your images to it
+* [Create an SQS](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/CreatingQueue.html) queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue).
+
+# 2. The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
 ## Clone this repo
