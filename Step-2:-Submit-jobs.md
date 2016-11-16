@@ -28,8 +28,9 @@ Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image s
     * ManualMetadata.py takes a CSV and a list of metadata to group by and creates a text file containing the formatted list of all of the metadata groupings present in that particular CSV.  This approach works well for cases where the experiment structure is irregular (ie row B has cells in columns 2-11 but row C has cells in 1-12) but requires access to the CSV so may not be suitable when there are many CSVs or when the CSV is not present on the computer submitting the jobs to the queue.
 
       Example: 
-      
-      `$ python ManualMetadata.py pathtocsv/csvfile.csv "['Metadata_Plate','Metadata_Well']"`
+      <pre>
+      $ python ManualMetadata.py pathtocsv/csvfile.csv "['Metadata_Plate','Metadata_Well']"
+      </pre>
 
     
 
