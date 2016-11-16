@@ -29,7 +29,7 @@ The following four are resources you need to interact with constantly while work
 # 2. The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
-## Clone this repo
+## 2.1 Clone this repo
 You will need the scripts in Distributed-CellProfiler locally available in your control node.
 <pre>
     git clone https://github.com/jccaicedo/Distributed-CellProfiler.git
@@ -37,7 +37,7 @@ You will need the scripts in Distributed-CellProfiler locally available in your 
     git pull
 </pre>
 
-## Python 2.7 or higher
+## 2.2 Python 2.7 or higher
 Most scripts are written in Python, so you need to make sure your control node runs it without trouble. The following instructions are useful to install Python in Ubuntu:
 
 <pre>
@@ -54,7 +54,7 @@ After Python has been installed, you need to install the requirements for Distri
     sudo pip install -r requirements.txt
 </pre>
 
-## AWS CLI
+## 2.3 AWS CLI
 The command line interface is the main mode of interaction between the local node and the resources in AWS. You need to install [awscli](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for Distributed-CellProfiler to work properly:
 
 <pre>
@@ -65,13 +65,11 @@ The command line interface is the main mode of interaction between the local nod
 
 When running the last step, you will need to enter your AWS credentials.
 
-## Parallel (optional)
+## 2.4 Parallel (optional)
 Parallel is an optional tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
 <pre>
     sudo apt-get install parallel
 </pre>
 
-## Preconfigured Control Node AMI
-These tools can be installed in a preconfigured AMI that runs in AWS. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements.
-
-_TODO: link the public control node if we decide to share it_
+## 2.5 Control Node AMI
+These tools can be installed in an EC2 instance running in AWS for simplicity of access and configuration. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements, so you can use a micro instance to run basic scripts to proceed.
