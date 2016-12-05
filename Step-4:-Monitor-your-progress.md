@@ -1,6 +1,6 @@
 ## Overview
 
-Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will keep an eye on a few things for you at this point without doing anything else.
+Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will keep an eye on a few things for you at this point without you having to do anything else.
 
 * Each instance is labeled with your APP_NAME, so that you can easily find your instances if you want to look at the instance metrics on the Running Instances section of the [EC2 web interface](https://console.aws.amazon.com/ec2/v2/home) to monitor performance.
 
