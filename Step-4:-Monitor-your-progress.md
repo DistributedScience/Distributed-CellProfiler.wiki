@@ -6,11 +6,11 @@ Congratulations!  Your analysis is now submitted.  Distributed-CellProfiler will
 
 * You can also look at the whole-cluster CPU and memory usage statistics related to your APP_NAME in the [ECS web interface](https://console.aws.amazon.com/ecs/home).   
 
-* Each instance will have an alarm placed on it so that if CPU usage to dips below 1% for 15 consecutive minutes (almost always the result of a crashed machine), the machine will be automatically terminated and a new one will take its place.
+* Each instance will have an alarm placed on it so that if CPU usage to dips below 1% for 15 consecutive minutes (almost always the result of a crashed machine), the instance will be automatically terminated and a new one will take its place.
 
 * Each individual job processed will create a log of the CellProfiler output, and each Docker container will create a log showing CPU, memory, and disk usage.  
 
-If you run the monitor script via `python run.py monitor files/APP_NAMESpotFleetRequestId.json` , Distributed-CellProfiler can be even more helpful.
+If you choose to run the monitor script, Distributed-CellProfiler can be even more helpful.  The monitor can be run by entering `python run.py monitor files/APP_NAMESpotFleetRequestId.json`; the JSON file containing all the information Distributed-CellProfiler needs will have been automatically created when you sent the instructions to start your cluster.  
 
 (**Note:** You should run the monitor inside [Screen](https://www.gnu.org/software/screen/), [tmux](https://tmux.github.io/), or another comparable service to keep a network disconnection from killing your monitor; this is particularly critical on jobs that may run for multiple days.)
 
