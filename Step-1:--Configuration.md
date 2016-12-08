@@ -22,7 +22,7 @@ These are settings that will allow your instances to be configured correctly and
 
 ### EC2 AND ECS INFORMATION
 
-* **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like- currently this must be done outside of Distributed-CellProfiler through the command line interface or web interface.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
+* **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
 * **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster.
 * **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
 * **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you want roughly 10*TASKS_PER_MACHINE if you are running more than 2 tasks per machine.
