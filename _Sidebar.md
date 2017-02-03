@@ -4,6 +4,8 @@
 
 [[Advanced configuration|Advanced-configuration:-adapting-Distributed-CellProfiler-to-suit-your-needs-better]]
 
+[[Troubleshooting]]
+
 ### Steps
 - [[Step 0: Prep|Before-you-get-started:-setting-up]]
 - [[Step 1: Configuration|Step-1:--Configuration]]
