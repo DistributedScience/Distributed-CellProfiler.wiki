@@ -25,7 +25,7 @@ These are settings that will allow your instances to be configured correctly and
 * **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
 * **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster.
 * **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
-* **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you want roughly 10*TASKS_PER_MACHINE if you are running more than 2 tasks per machine.
+* **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you should otherwise choose a value greater than or equal to DOCKER_BASE_SIZE (see below)* TASKS_PER_MACHINE.
 
 ***
 
@@ -34,6 +34,7 @@ These are settings that will allow your instances to be configured correctly and
 * **CPU_SHARES:** How many CPUs each Docker container may have.
 * **MEMORY:** How much memory each Docker container may have.
 * **SECONDS_TO_START:** The time each Docker core will wait before it starts another copy of CellProfiler.  This can safely be set to 0 for pipelines that don't require much memory or execute quickly; for slower and/or more memory intensive pipelines we advise you to space them out by roughly the length of your most memory intensive step to make sure CellProfiler doesn't crash due to lack of memory.
+* **DOCKER_BASE_SIZE:** The amount of hard disk space each Docker container is allowed to use.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many files and/or measurements are being output in a single job.
 
 ***
 
