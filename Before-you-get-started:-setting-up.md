@@ -65,11 +65,17 @@ The command line interface is the main mode of interaction between the local nod
 
 When running the last step, you will need to enter your AWS credentials.
 
-## 2.4 Parallel (optional)
+## 2.4 cloud-image-utils
+This package is used to create the boothook that will allow you to specify how much disk space the Docker container gets for temporary files.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many measurements are being output in a single job.
+<pre>
+    sudo apt-get install cloud-image-utils
+</pre>
+
+## 2.5 Parallel (optional)
 Parallel is an optional tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
 <pre>
     sudo apt-get install parallel
 </pre>
 
-## 2.5 Control Node AMI
+## 2.6 Control Node AMI
 These tools can be installed in an EC2 instance running in AWS for simplicity of access and configuration. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements, so you can use a micro instance to run basic scripts to proceed.
