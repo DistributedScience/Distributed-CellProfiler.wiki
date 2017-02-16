@@ -7,3 +7,5 @@ Here are few things that can go wrong:
 - The SSH_KEY_NAME in the config.py file contains the name of the key pair used to access AWS. This field is the name of the file with the `.pem` extension (`SSH_KEY_NAME = "MyKeyPair.pem"`). The same name is used in the fleet configuration file (e.g. exampleFleet.json) but without using the `.pem` extension (`"KeyName": "MyKeyPair"`).
 
 - Pipelines must not contain the CreateBatchFiles module.
+
+- Attempts to run CSVs of more than a certain size (>100,000 image sets or more) may fail with only a 'Done file does not exist) warning.  
