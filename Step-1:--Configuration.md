@@ -58,5 +58,5 @@ If an analysis fails partway through (due to some of the files being in the wron
 
 If you actually do want to overwrite files that were previously generated (such as when you have improved a pipeline and no longer want the output of the old version), set this to 'False' to process jobs whether or not there are already files in the output folder.
 
-* **CHECK_IF_DONE_BOOL:**  Whether or not to check the output folder before proceeding.  Currently must be 'True', case-insensitivity has been added in master and will be folded into the next build of the Docker.
+* **CHECK_IF_DONE_BOOL:**  Whether or not to check the output folder before proceeding.  Case-insensitive.
 * **EXPECTED_NUMBER_FILES:**  How many files need to be in the output folder in order to mark a job as completed.
