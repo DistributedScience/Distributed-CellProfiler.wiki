@@ -6,6 +6,8 @@
 
 [[Troubleshooting]]
 
+[[Versions]]
+
 ### Steps
 - [[Step 0: Prep|Before-you-get-started:-setting-up]]
 - [[Step 1: Configuration|Step-1:--Configuration]]
