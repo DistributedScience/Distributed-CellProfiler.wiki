@@ -15,6 +15,5 @@ We've tried very hard to make Distributed-CellProfiler light and adaptable, but 
 * **CellProfiler version:** We try to keep Distributed-CellProfiler up to date with the latest stable release of CellProfiler, but in case you want to use your own Dockerized version of a different CellProfiler build you can edit the Dockerfile to call that CellProfiler Docker instead.
 * **Alarm names or thresholds:** These can be modified in the run-worker script.  
 * **Frequency or types of information included in the per-instance logs:** These can be adjusted in the instance-monitor script.
-* **Output structure:**  Distributed-CellProfiler moves the output of each job to an output subfolder determined by its metadata ala 'Plate1-A01'.  If you prefer a different structure (such as 'Plate1/A01') you may change that in the cp-worker script.
 * **[CellProfiler command line flags](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment#cmd):** These can be modified in the cp-worker script.
 * **Log stream names or logging level:** These can be modified in the cp-worker script.
