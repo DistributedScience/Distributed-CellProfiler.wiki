@@ -17,7 +17,8 @@ Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image s
 * **pipeline:** The path to your pipeline file.
 * **data_file:** The path to your CSV.  At a minimum, this CSV should contain PathName_{NameOfChannel} and FileName_{NameOfChannel} columns for each of your channels, as well as Metadata_{PieceOfMetadata} for each kind of metadata being used to group your image sets.  You can create this CSV yourself via your favorite scripting language or by using the Images, Metadata, and NamesAndTypes modules in CellProfiler to generate image sets then using the Export->Image Set Listing command.  Some users have reported issues with using relative paths in the PathName columns; using absolute paths beginning with `/home/ubuntu/bucket/{relativepath}` may increase your odds of success.
 * **input:** The path to your default input directory.  This is not necessary for every pipeline but can be helpful when non-image files are needed in the pipeline (such as a text file containing quality control rules for the FlagImage module).
-* **output:** The output directory you'd like your files placed in.
+* **output:** The top output directory you'd like your files placed in.
+* **output_structure:** _(new in 1.1.0)_ By default, Distributed-CellProfiler will put your output in subfolders created by hyphenating all your Metadata entries (see below) in order- so if the individual group being processed was `{"Metadata": "Metadata_Plate=Plate1,Metadata_Well=A01"}`, the output would be placed in `output_top_directory/Plate1-A01`.  If you'd like a different folder structure, you may designate one here- ie by setting `"output_structure": "Metadata_Plate/Metadata_Well",`, then for the previous example the output would be placed in `output_top_directory/Plate1/A01`.  This setting is optional- job files that don't include it will use the default structure.
 * **groups:** The list of all the groups of images you'd like to process.  For large numbers of groups, it may be helpful to create this list separately as a txt file you can then append into the jobs JSON file.  You may create this yourself in your favorite scripting language, but we've provided two additional tools to help you create and format this list:
     * batches.sh allows you to provide a list of all the individual metadata components (plates, columns, rows, etc); it then uses [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html) to create a formatted text file with all the possible combinations.  This approach is best when you have a large number of groups and the group structure is uniform.
 
@@ -33,5 +34,5 @@ Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image s
       $ python ManualMetadata.py pathtocsv/csvfile.csv "['Metadata_Plate','Metadata_Well']"
       </pre>
 
-    
+    * _(new in 1.1.0)_ As of 1.1.0, you may also use the list of groupings created by calling `cellprofiler --print-groups` from the command line (see [here](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment#cmd) and [here](https://github.com/CellProfiler/Distributed-CellProfiler/issues/52) for more information).  Note that for job files that specify groupings in this way, the `output_structure` variable is NOT optional- it must be specified or an error will be returned.
 
