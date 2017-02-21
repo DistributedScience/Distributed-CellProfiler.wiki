@@ -6,7 +6,7 @@ Previous release versions can be accessed at `bethcimini/distributed-cellprofile
 
 # Version History
 
-## 1.1.0 - Released 20170217
+## 1.1.0 - Released 20170217, Updated 20170221 (bugfixes)
 
 * Changes in this release:
 
