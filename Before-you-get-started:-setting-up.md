@@ -1,6 +1,6 @@
 Distributed-CellProfiler runs many parallel jobs in EC2 instances that are automatically managed by ECS. To get jobs started, a control node to submit jobs and monitor progress is needed. This section describes what you need in AWS and in the control node to get started.
 
-If you are new to AWS, you may find [this PDF](files/Distributed-CellProfiler_Setup_20170220.pdf "AWS Setup PDF") created by a DCP user helpful; it outlines each of the following steps in greater detail than we present here.
+If you are new to AWS, you may find [this PDF](files/Distributed-CellProfiler_Setup_20170220.pdf "AWS Setup PDF") created by DCP user John McLaughlin helpful; it outlines each of the following steps in greater detail than we present here.
 
 # 1. AWS Configuration
 
