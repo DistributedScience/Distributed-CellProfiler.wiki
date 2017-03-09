@@ -10,6 +10,8 @@ Here are few things that can go wrong:
 
 - Attempts to run CSVs of more than a certain size (>100,000 image sets or more) may fail with only a 'Done file does not exist) warning.
 
+- Avoid using web-browser to create folders directly on S3 site console.aws.amazon.com/s3/. This would result in inaccessible folders for the script.
+
 - Setting `# SQS QUEUE INFORMATION:` in `config.py` : SECONDS_TO_START is the delay between individual CP processes starting up in the Docker container- 5 minutes is reasonable.  SQS_MESSAGE_VISIBILITY is the one that user should match to the length of processing job- for analysis it's usually between 30-90 minutes, for illumination correction it should be set to the max 12 hour limit (720*60). If set too short, it would result in a single plate being processed multiple time, wasting the resource.
 
 - Input: With multi-well plate (e.g. 384-well plate), it is often better to use `LoadData` module in CellProfiler pipeline. By using this, in the file `exampleJob_PlateID.json`, "input": "can/be/ignored ! ".
