@@ -17,3 +17,5 @@ Here are few things that can go wrong:
 - Input: With multi-well plate (e.g. 384-well plate), it is often better to use `LoadData` module in CellProfiler pipeline. By using this, in the file `exampleJob_PlateID.json`, "input": "can/be/ignored ! ".
 
 - Output: at module `ExportDataToSpreadsheet` in CellProfiler pipeline, use "Default Output Folder sub-folder" with care, the resulted .csv could be potentially nested. In the file `exampleJob_PlateID.json`, make sure to specify output directory "output": "path/to/parent/location".
+
+- Be careful creating the CSVs with a script; accidentally having an extra comma somewhere (looks like ",,") will be invisible in Excel but generate the CP error : ValueError: no name (Invalid arguments to routine: Bad value)
