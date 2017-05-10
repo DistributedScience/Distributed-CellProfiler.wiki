@@ -19,3 +19,5 @@ Here are few things that can go wrong:
 - Output: at module `ExportDataToSpreadsheet` in CellProfiler pipeline, use "Default Output Folder sub-folder" with care, the resulted .csv could be potentially nested. In the file `exampleJob_PlateID.json`, make sure to specify output directory "output": "path/to/parent/location".
 
 - Be careful creating the CSVs with a script; accidentally having an extra comma somewhere (looks like ",,") will be invisible in Excel but generate the CP error : ValueError: no name (Invalid arguments to routine: Bad value)
+
+- Metadata values of 0 are not handled well- jobs utilizing that as a grouping variable come back with a CP error: IndexError: index 0 is out of bounds for axis 0 with size 0
