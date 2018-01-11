@@ -14,7 +14,7 @@ Here are few things that can go wrong:
 
 - Setting `# SQS QUEUE INFORMATION:` in `config.py` : SECONDS_TO_START is the delay between individual CP processes starting up in the Docker container- 5 minutes is reasonable.  SQS_MESSAGE_VISIBILITY is the one that user should match to the length of processing job- for analysis it's usually between 30-90 minutes, for illumination correction it should be set to the max 12 hour limit (720*60). If set too short, it would result in a single plate being processed multiple time, wasting the resource.
 
-- Input: With multi-well plate (e.g. 384-well plate), it is often better to use `LoadData` module in CellProfiler pipeline. By using this, in the file `exampleJob_PlateID.json`, "input": "can/be/ignored ! ".
+- Input: With multi-well plate (e.g. 384-well plate), it is often better to use `LoadData` module in CellProfiler pipeline. Pipelines that use `LoadData` don't need to worry about setting the `input` field in `exampleJob_PlateID.json` UNLESS something in the pipeline (such as FlagImage, FilterObjects, SaveImages, etc) references the "Default Input Folder".
 
 - Output: at module `ExportDataToSpreadsheet` in CellProfiler pipeline, use "Default Output Folder sub-folder" with care, the resulted .csv could be potentially nested. In the file `exampleJob_PlateID.json`, make sure to specify output directory "output": "path/to/parent/location".
 
