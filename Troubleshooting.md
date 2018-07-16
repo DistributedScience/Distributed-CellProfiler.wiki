@@ -21,3 +21,5 @@ Here are few things that can go wrong:
 - Be careful creating the CSVs with a script; accidentally having an extra comma somewhere (looks like ",,") will be invisible in Excel but generate the CP error : ValueError: no name (Invalid arguments to routine: Bad value)
 
 - Metadata values of 0 are not handled well- jobs utilizing that as a grouping variable come back with a CP error: IndexError: index 0 is out of bounds for axis 0 with size 0
+
+- Likewise, Metadata values that are numbers aren't always handled as expected- plate names with leading 0's, for instance (ie Metadata_Plate = 000123) have those leading 0's dropped internally by CellProfiler (Metadata_Plate = 123).  We are working on fixing this, but where possible this should be avoided.
