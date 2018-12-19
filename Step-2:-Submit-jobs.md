@@ -6,7 +6,9 @@ Once you've decided on a grouping, you're ready to start configuring your job fi
 
 ***
 
-**Distributed-CellProfiler only works for pipelines with extracted metadata and specified groupings and which use the LoadData module**, though we hope to add support for file-lists in the future. See [this page](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment) for more information about running CellProfiler headless with file-lists vs LoadData CSVs.  
+**Distributed-CellProfiler only works for pipelines with extracted metadata and specified groupings and which use the LoadData OR on h5 containers created by the CreateBatchFiles module**, though we hope to add support for file-lists in the future. See [this page](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment) for more information about running CellProfiler headless with file-lists vs LoadData CSVs.  
+
+**The grouping specified in your pipeline MUST match what you specify here in order to successfully run jobs**
 
 Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image sites can begin to suffer from decreased performance; breaking such experiments down into a number of smaller CSVs may increase your processing throughput.  
 
