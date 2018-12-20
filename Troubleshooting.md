@@ -23,3 +23,5 @@ Here are few things that can go wrong:
 - Metadata values of 0 are not handled well- jobs utilizing that as a grouping variable come back with a CP error: IndexError: index 0 is out of bounds for axis 0 with size 0
 
 - Likewise, Metadata values that are numbers aren't always handled as expected- plate names with leading 0's, for instance (ie Metadata_Plate = 000123) have those leading 0's dropped internally by CellProfiler (Metadata_Plate = 123).  We are working on fixing this, but where possible this should be avoided.
+
+- If CellProfiler hangs for a long time without starting, check if your input directory is set to a folder with a large number of files- CellProfiler may be trying to read the whole directory before running.
