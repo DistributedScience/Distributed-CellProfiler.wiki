@@ -40,6 +40,8 @@ If you have a good working configuration for a region that isn't represented or 
 
 * Under EC2 -> Instances select "Launch Instance"
 
+![Launch Instance](wiki/images/DistributedCellProfiler.jpg)
+
 ![Launch Instance](wiki/images/Launch.jpg)
 
 * Search "ECS", then choose the "Amazon ECS-Optimized Amazon Linux AMI"
