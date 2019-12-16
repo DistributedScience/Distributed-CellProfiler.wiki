@@ -1,7 +1,7 @@
 ## Overview
 
 After your jobs have been submitted to the queue, it is time to start your cluster.  Once you have configured your spot fleet request per the instructions below, you may run
-`python run.py startCluster files/{YourFleetFile}.json` 
+`python run.py startCluster files/{YourFleetFile}.json`
 
 When you enter this command, the following things will happen (in this order):
 
@@ -24,7 +24,9 @@ Among the parameters you should/must update:
 
   * The KeyName used here should be the same used in your config file but **without** the `.pem` extension.
 
-* **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances.  We use the Amazon ECS-Optimized Amazon Linux AMI.  While we will endeavor to maintain up-to-date example fleet files for our most recently tested version in multiple regions, should you find that your region is not represented you can search the [AWS marketplace](https://aws.amazon.com/marketplace/) to find the right AMI for your region.  If you begin an instance launch for that ami, on `Step 4: Add Storage` it will give you the associated SnapshotId for that AMI.  As with the 5 account-specific configuration steps above, once you have a working version of these parameters you may include them in your local template.  
+* **ValidFrom and ValidTo:**  These should be set such that the current date is between them, and no more than 1 year apart.
+
+* **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances, and are both AWS region specific.  We use the Amazon ECS-Optimized Amazon Linux AMI; we have not yet tested the Linux 2 AMI.  If there is no template fleet file for your region, or the one here is too out-of-date, see below for instructions on configuring these options yourselves.
 If you have a good working configuration for a region that isn't represented or for a more up-to-date version of the AMI than we've had time to test, please feel free to create a pull request and we'll include it in the repo!
 
 * **TargetCapacity:**  The number of instances you want.  
@@ -33,3 +35,35 @@ If you have a good working configuration for a region that isn't represented or 
     **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
 
 * **SpotPrice:** The maximum price per hour you're willing to pay for each instance.  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.  If your jobs complete quickly and/or you don't need the data immediately you can reduce your bid accordingly; jobs that may take many hours to finish or that you need results from immediately may justify a higher bid.
+
+## To run in a region where a spot fleet config isn't available or is out of date:
+
+* Under EC2 -> Instances select "Launch Instance"
+
+![Launch Instance](wiki/images/Launch.jpg)
+
+* Search "ECS", then choose the "Amazon ECS-Optimized Amazon Linux AMI"
+
+![Select ECS-Optimized](wiki/images/ECS.jpg)
+
+* Select Continue, then select any instance type (we're going to kill this after a few seconds) and click "Next: Configure Instance Details"
+
+* Choose a network and subnet in the region you wish to launch instances in, and then click "Next: Add Storage"
+
+![Set Network and Subnet](wiki/images/Network.jpg)
+
+* On the "Add Storage" page, note down the Snapshot column for the Root volume- this is your SnapshotId.  Click "Review and Launch"
+
+![Get SnapshotId](wiki/images/Snapshot.jpg)
+
+* Click "Launch", and then select any key pair (again, we'll be killing this in a few seconds)
+
+* Once your instance has launched, click its link from the launch page.
+
+![Click InstanceID](wiki/images/InstanceID.jpg)
+
+* In the list of information on the instance, find and note its AMI ID - this is your ImageId
+
+![Get the AMI ID](wiki/images/AMIID.jpg)
+
+* Terminate the instance
