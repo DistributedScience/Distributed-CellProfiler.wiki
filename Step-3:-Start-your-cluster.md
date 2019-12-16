@@ -40,32 +40,30 @@ If you have a good working configuration for a region that isn't represented or 
 
 * Under EC2 -> Instances select "Launch Instance"
 
-![Launch Instance](wiki/images/DistributedCellProfiler.jpg)
-
-![Launch Instance](wiki/images/Launch.jpg)
+[[images/Launch.jpg|alt="Launch Instance"]]
 
 * Search "ECS", then choose the "Amazon ECS-Optimized Amazon Linux AMI"
 
-![Select ECS-Optimized](wiki/images/ECS.jpg)
+[[images/ECS.jpg|alt="Select ECS-Optimized"]]
 
 * Select Continue, then select any instance type (we're going to kill this after a few seconds) and click "Next: Configure Instance Details"
 
 * Choose a network and subnet in the region you wish to launch instances in, and then click "Next: Add Storage"
 
-![Set Network and Subnet](wiki/images/Network.jpg)
+[[images/Network.jpg|alt="Set Network and Subnet"]]
 
 * On the "Add Storage" page, note down the Snapshot column for the Root volume- this is your SnapshotId.  Click "Review and Launch"
 
-![Get SnapshotId](wiki/images/Snapshot.jpg)
+[[images/Snapshot.jpg|alt="Get SnapshotId"]]
 
 * Click "Launch", and then select any key pair (again, we'll be killing this in a few seconds)
 
 * Once your instance has launched, click its link from the launch page.
 
-![Click InstanceID](wiki/images/InstanceID.jpg)
+[[images/InstanceID.jpg|alt="Click InstanceID"]]
 
 * In the list of information on the instance, find and note its AMI ID - this is your ImageId
 
-![Get the AMI ID](wiki/images/AMIID.jpg)
+[[images/AMIID.jpg|alt="Get the AMI ID"]]
 
 * Terminate the instance
