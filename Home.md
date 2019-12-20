@@ -20,7 +20,21 @@
 
 # What does this look like? 
 
-![Distributed-CellProfiler](wiki/images/DistributedCellProfiler.jpg)
+![Distributed-CellProfiler](wiki/images/sample_DCP_config_1.png)
+
+This is an example of one possible configuration.
+
+This is one m4.16xlarge EC2 instance (64 CPUs, 250GB of RAM) with a 165 EBS volume mounted on it. A spot fleet could contain many such instances.
+
+It has 16 tasks (individual Docker containers).
+
+Each Docker container uses 10GB of hard disk space and is assigned 4 CPUs and 15 GB of RAM (which it does not share with other Docker containers).
+
+Each container shares its individual resources among 4 copies of CellProfiler. Each copy of CellProfiler runs a pipeline on one "job", which can be anything from a single image to an entire 384 well plate or timelapse movie.
+
+You can optionally stagger the start time of these 4 copies of CellProfiler, ensuring that the most memory- or disk-intensive steps aren't happening simultaneously, decreasing the likelihood of a crash.
+
+Read more about this and other configurations in [[Step 1: Configuration|Step-1%3A--Configuration]].
 
 # How do I determine my configuration?
 
