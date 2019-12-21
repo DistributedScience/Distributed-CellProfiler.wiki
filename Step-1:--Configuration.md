@@ -65,28 +65,28 @@ If you actually do want to overwrite files that were previously generated (such 
 
 ### EXAMPLE CONFIGURATIONS
 
-![Distributed-CellProfiler](wiki/images/sample_DCP_config_1.png)
+![Sample_Distributed-CellProfiler_Configuration_1](wiki/images/sample_DCP_config_1.png)
 
 This is an example of one possible configuration. It's a fairly large machine that is able to process 64 jobs at the same time. 
 
 The Config settings for this example are:
-TASKS_PER_MACHINE = 16  (number of Dockers) 
-EBS_VOL_SIZE = 165
+**TASKS_PER_MACHINE** = 16  (number of Dockers) 
+**EBS_VOL_SIZE** = 165
 
-DOCKER_CORES = 4        (copies of CellProfiler to run inside a docker)
-CPU_SHARES = 4096       (number of cores for each Docker * 1024)
-MEMORY = 15000          (MB for each Docker)
-DOCKER_BASE_SIZE = 10   (HD for each Docker)
+**DOCKER_CORES** = 4        (copies of CellProfiler to run inside a docker)
+**CPU_SHARES** = 4096       (number of cores for each Docker * 1024)
+**MEMORY** = 15000          (MB for each Docker)
+**DOCKER_BASE_SIZE** = 10   (HD for each Docker)
 
-![Distributed-CellProfiler](wiki/images/sample_DCP_config_2.png)
+![Sample_Distributed-CellProfiler_Configuration_2](wiki/images/sample_DCP_config_2.png)
 
-When we run Distributed CellProfiler we tend to prefer running a larger number of smaller machine. This is an example of a typical configuration. We would generally use a spot fleet of 100 of these machines (CLUSTER_MACHINES = 100).
+When we run Distributed CellProfiler we tend to prefer running a larger number of smaller machine. This is an example of a typical configuration. We might use a spot fleet of 100 of these machines (**CLUSTER_MACHINES** = 100).
 
 The Config settings for this example are:
-TASKS_PER_MACHINE = 1   (number of Dockers)
-EBS_VOL_SIZE = 22
+**TASKS_PER_MACHINE** = 1   (number of Dockers)
+**EBS_VOL_SIZE** = 22
 
-DOCKER_CORES = 4        (copies of CellProfiler to run inside a docker)
-CPU_SHARES = 4096       (number of cores for each Docker * 1024)
-MEMORY = 15000          (MB for each Docker)
-DOCKER_BASE_SIZE = 20   (HD for each Docker)
+**DOCKER_CORES** = 4        (copies of CellProfiler to run inside a docker)
+**CPU_SHARES** = 4096       (number of cores for each Docker * 1024)
+**MEMORY** = 15000          (MB for each Docker)
+**DOCKER_BASE_SIZE** = 20   (HD for each Docker)
