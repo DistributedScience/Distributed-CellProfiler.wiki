@@ -65,11 +65,11 @@ If you actually do want to overwrite files that were previously generated (such 
 
 ### EXAMPLE CONFIGURATIONS
 
-![Sample_Distributed-CellProfiler_Configuration_1](wiki/images/sample_DCP_config_1.png)
+[[images/sample_DCP_config_1.png|alt="Sample_Distributed-CellProfiler_Configuration_1"]]
 
 This is an example of one possible configuration. It's a fairly large machine that is able to process 64 jobs at the same time. 
 
-The Config settings for this example are:
+The Config settings for this example are:  
 **TASKS_PER_MACHINE** = 16  (number of Dockers)  
 **EBS_VOL_SIZE** = 165  
   
@@ -78,7 +78,7 @@ The Config settings for this example are:
 **MEMORY** = 15000          (MB for each Docker)  
 **DOCKER_BASE_SIZE** = 10   (HD for each Docker)  
 
-![Sample_Distributed-CellProfiler_Configuration_2](wiki/images/sample_DCP_config_2.png)
+[[images/sample_DCP_config_2.png|alt="Sample_Distributed-CellProfiler_Configuration_2"]]
 
 When we run Distributed CellProfiler we tend to prefer running a larger number of smaller machine. This is an example of a typical configuration. We might use a spot fleet of 100 of these machines (**CLUSTER_MACHINES** = 100).
 
