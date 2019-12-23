@@ -26,7 +26,7 @@ When you run `$ fab setup` to execute the Config, it does three major things:
 * Makes a queue in SQS (it is empty at this point) and sets a dead-letter queue.
 * Makes a service in ECS which defines how many Dockers you want.
 
-**Step 2**: In the Job file you set the location of our pipeline, input, and output as well as list all of the individual tasks that you want run. When you submit the Job it adds that list of tasks to the queue (which you made in the previous step) in SQS.
+**Step 2**: In the Job file you set the location of our pipeline, input, and output as well as list all of the individual tasks that you want run. When you submit the Job file it adds that list of tasks to the queue in SQS (which you made in the previous step).
 
 **Step 3**: In the Fleet file you set the number and size of the EC2 instances you want.
 
