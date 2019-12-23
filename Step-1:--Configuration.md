@@ -80,7 +80,7 @@ The Config settings for this example are:
 
 [[images/sample_DCP_config_2.png|alt="Sample_Distributed-CellProfiler_Configuration_2"]]
 
-When we run Distributed CellProfiler we tend to prefer running a larger number of smaller machine. This is an example of a typical configuration. We might use a spot fleet of 100 of these machines (**CLUSTER_MACHINES** = 100).
+This is an example of another possible configuration. When we run Distributed CellProfiler we tend to prefer running a larger number of smaller machine. This is an example of a configuration we often use. We might use a spot fleet of 100 of these machines (**CLUSTER_MACHINES** = 100).
 
 The Config settings for this example are:  
 **TASKS_PER_MACHINE** = 1   (number of Dockers)  
