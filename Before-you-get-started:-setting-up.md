@@ -65,7 +65,7 @@ The command line interface is the main mode of interaction between the local nod
     aws configure
 </pre>
 
-When running the last step, you will need to enter your AWS credentials.
+When running the last step, you will need to enter your AWS credentials.  Make sure to set the region correctly (ie us-west-1 or eu-east-1, not eu-west-2a), and set the default file type to json
 
 ## 2.4 cloud-image-utils
 This package is used to create the boothook that will allow you to specify how much disk space the Docker container gets for temporary files.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many measurements are being output in a single job.
