@@ -12,6 +12,8 @@ Once you've decided on a grouping, you're ready to start configuring your job fi
 
 Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image sites can begin to suffer from decreased performance; breaking such experiments down into a number of smaller CSVs may increase your processing throughput.  
 
+If using LoadData, make sure your "Base image location" is set to "None" 
+
 ***
 
 ## Configuring your job file 
