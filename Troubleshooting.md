@@ -8,6 +8,8 @@ Here are few things that can go wrong:
 
 - Pipelines must not contain the CreateBatchFiles module.
 
+- In the LoadData module (if used), make sure the "Base image location" is set to None, not Default Input Directory
+
 - Attempts to run CSVs of more than a certain size (>100,000 image sets or more) may fail with only a 'Done file does not exist) warning.
 
 - Avoid using web-browser to create folders directly on S3 site console.aws.amazon.com/s3/. This would result in inaccessible folders for the script.
