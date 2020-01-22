@@ -28,6 +28,9 @@ The following four are resources you need to interact with constantly while work
 * [ECS Console](https://console.aws.amazon.com/ecs/)
 * [SQS Console](https://console.aws.amazon.com/sqs/)
 
+# 1.5 Spot Limits
+AWS initially [limits the number of spot instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html) you can use at one time; you can request more through a process in the linked documentation.  For running CellPainting workflows, we typically like to run 100-250 m4.xlarge instances; we will update this space with reports of what others tell us about asking to update to that limit on new accounts.   
+
 # 2. The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
