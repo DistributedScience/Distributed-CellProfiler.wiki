@@ -10,7 +10,7 @@ You need an active account configured to proceed. Login into your AWS account, a
 
 ## 1.1 Access keys
 * Get [security credentials](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for your account. Store your credentials in a safe place that you can access later.
-* You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.
+* You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.  You can do this during creation of the control node.
 
 ## 1.2 Roles and permissions
 * [Create a VPC](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), and at least one public subnet and the appropriate security groups
@@ -22,27 +22,30 @@ You need an active account configured to proceed. Login into your AWS account, a
 * [Create an SQS](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/CreatingQueue.html) queue for unprocessable-messages to be dumped into (aka a DeadLetterQueue).
 
 ## 1.4 Primary Resources
-The following four are resources you need to interact with constantly while working with Distributed CellProfiler. Although at this point you don't need to create anything special there, you can open each console in a separate tab in your browser to keep them handy and monitor DCP's behavior.
+The following five are resources you need to interact with constantly while working with Distributed CellProfiler. Although at this point you don't need to create anything special there, you can open each console in a separate tab in your browser to keep them handy and monitor DCP's behavior.
 * [S3 Console](https://console.aws.amazon.com/s3)
 * [EC2 Console](https://console.aws.amazon.com/ec2/)
 * [ECS Console](https://console.aws.amazon.com/ecs/)
 * [SQS Console](https://console.aws.amazon.com/sqs/)
+* [CloudWatch Console](https://console.aws.amazon.com/cloudwatch/home)
 
-# 1.5 Spot Limits
+## 1.5 Spot Limits
 AWS initially [limits the number of spot instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html) you can use at one time; you can request more through a process in the linked documentation.  For running CellPainting workflows, we typically like to run 100-250 m4.xlarge instances; we will update this space with reports of what others tell us about asking to update to that limit on new accounts.   
 
 # 2. The Control Node
 The control node can be your local machine if it is configured properly, or it can also be a small instance in AWS. The control node needs the following tools to successfully run Distributed-CellProfiler. Here we assume you are using the command line in a Linux machine, but you are free to try other operating systems too. Install the following packages in the control node.
 
-## 2.1 Clone this repo
+## 2.1 Make your own
+
+### 2.1.1 Clone this repo
 You will need the scripts in Distributed-CellProfiler locally available in your control node.
 <pre>
-    git clone https://github.com/jccaicedo/Distributed-CellProfiler.git
+    git clone https://github.com/cellprofiler/Distributed-CellProfiler.git
     cd Distributed-CellProfiler/
     git pull
 </pre>
 
-## 2.2 Python 2.7 or higher
+### 2.1.2 Python 2.7 or higher
 Most scripts are written in Python, so you need to make sure your control node runs it without trouble. The following instructions are useful to install Python in Ubuntu:
 
 <pre>
@@ -59,7 +62,7 @@ After Python has been installed, you need to install the requirements for Distri
     sudo pip install -r requirements.txt
 </pre>
 
-## 2.3 AWS CLI
+### 2.1.3 AWS CLI
 The command line interface is the main mode of interaction between the local node and the resources in AWS. You need to install [awscli](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for Distributed-CellProfiler to work properly:
 
 <pre>
@@ -70,20 +73,23 @@ The command line interface is the main mode of interaction between the local nod
 
 When running the last step, you will need to enter your AWS credentials.  Make sure to set the region correctly (ie us-west-1 or eu-east-1, not eu-west-2a), and set the default file type to json
 
-## 2.4 cloud-image-utils
+### 2.1.4 cloud-image-utils
 This package is used to create the boothook that will allow you to specify how much disk space the Docker container gets for temporary files.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many measurements are being output in a single job.
 <pre>
     sudo apt-get install cloud-image-utils
 </pre>
 
-## 2.5 Parallel (optional)
+### 2.1.5 Parallel (optional)
 Parallel is an optional tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
 <pre>
     sudo apt-get install parallel
 </pre>
 
-## 2.6 s3fs-fuse (optional)
+### 2.1.6 s3fs-fuse (optional)
 [s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) allows you to mount your s3 bucket as a pseudo-file system.  It does not have all the performance of a real file system, but allows you to easily access all the files in your s3 bucket
 
-## 2.6 Create Control Node AMI (optional)
+### 2.1.7 Create Control Node AMI (optional)
 These tools can be installed in an EC2 instance running in AWS for simplicity of access and configuration. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements, so you can use a micro instance to run basic scripts to proceed.  Once you've set up the other software (and gotten a job running, so you know everything is set up correctly), you can use Amazon's web console to set this up as an Amazon Machine Instance, or AMI, to replicate the current state of the hard drive that you can more easily create new control nodes.
+
+## 2.2 Use a pre-made AMI
+You can use our [Cytominer-VM](https://console.aws.amazon.com/cloudwatch/home) and add your own security keys; it has extra things you may not need, such as R, but it can be very handy!
