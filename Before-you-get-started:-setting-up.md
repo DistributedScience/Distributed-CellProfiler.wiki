@@ -54,6 +54,8 @@ Most scripts are written in Python, so you need to make sure your control node r
     sudo apt-get install build-essential checkinstall
     sudo apt-get install python python-dev python-setuptools python-dev build-essential
     sudo easy_install pip
+    sudo apt-get install fabric
+    pip install --upgrade setuptools
 </pre>
 
 After Python has been installed, you need to install the requirements for Distributed-CellProfiler following this steps:
