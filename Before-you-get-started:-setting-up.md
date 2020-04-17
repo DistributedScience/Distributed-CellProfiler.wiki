@@ -40,6 +40,7 @@ The control node can be your local machine if it is configured properly, or it c
 ### 2.1.1 Clone this repo
 You will need the scripts in Distributed-CellProfiler locally available in your control node.
 <pre>
+    sudo apt-get install git
     git clone https://github.com/cellprofiler/Distributed-CellProfiler.git
     cd Distributed-CellProfiler/
     git pull
