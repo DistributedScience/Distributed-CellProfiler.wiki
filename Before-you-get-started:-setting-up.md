@@ -10,7 +10,7 @@ You need an active account configured to proceed. Login into your AWS account, a
 
 ## 1.1 Access keys
 * Get [security credentials](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for your account. Store your credentials in a safe place that you can access later.
-* You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.  You can do this during creation of the control node.
+* You will probably need an ssh key to login into your EC2 instances (control or worker nodes). [Generate an SSH key](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) and store it in a safe place for later use.  If you'd rather, you can generate a new key pair to use for  this during creation of the control node; make sure to `chmod 600` the private key when you download it.
 
 ## 1.2 Roles and permissions
 * You can use your default VPC, subnet, and security groups; you should add an inbound SSH connection from your IP address to your security group.
@@ -87,7 +87,7 @@ Parallel is an optional tool that you can get installed in your control node for
 </pre>
 
 ### 2.1.6 s3fs-fuse (optional)
-[s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) allows you to mount your s3 bucket as a pseudo-file system.  It does not have all the performance of a real file system, but allows you to easily access all the files in your s3 bucket
+[s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) allows you to mount your s3 bucket as a pseudo-file system.  It does not have all the performance of a real file system, but allows you to easily access all the files in your s3 bucket.  Follow the instructions at the link to mount your bucket.
 
 ### 2.1.7 Create Control Node AMI (optional)
 These tools can be installed in an EC2 instance running in AWS for simplicity of access and configuration. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements, so you can use a micro instance to run basic scripts to proceed.  Once you've set up the other software (and gotten a job running, so you know everything is set up correctly), you can use Amazon's web console to set this up as an Amazon Machine Instance, or AMI, to replicate the current state of the hard drive that you can more easily create new control nodes.
