@@ -20,10 +20,22 @@ Here are few things that can go wrong:
 
 - Output: at module `ExportDataToSpreadsheet` in CellProfiler pipeline, use "Default Output Folder sub-folder" with care, the resulted .csv could be potentially nested. In the file `exampleJob_PlateID.json`, make sure to specify output directory "output": "path/to/parent/location".
 
-- Be careful creating the CSVs with a script; accidentally having an extra comma somewhere (looks like ",,") will be invisible in Excel but generate the CP error : ValueError: no name (Invalid arguments to routine: Bad value)
+- Be careful creating the CSVs with a script; accidentally having an extra comma somewhere (looks like ",,") will be invisible in Excel but generate the CP error : `ValueError: no name (Invalid arguments to routine: Bad value)`
 
-- Metadata values of 0 are not handled well- jobs utilizing that as a grouping variable come back with a CP error: IndexError: index 0 is out of bounds for axis 0 with size 0
+- Metadata values of 0 OR that have leading zeros (ie `MetadataSite=04`, rather than `MetadataSite=4`) are not handled well- jobs utilizing that as a grouping variable come back with a CP error: `IndexError: index 0 is out of bounds for axis 0 with size 0`
 
 - Likewise, Metadata values that are numbers aren't always handled as expected- plate names with leading 0's, for instance (ie Metadata_Plate = 000123) have those leading 0's dropped internally by CellProfiler (Metadata_Plate = 123).  We are working on fixing this, but where possible this should be avoided.
 
-- If CellProfiler hangs for a long time without starting, check if your input directory is set to a folder with a large number of files- CellProfiler may be trying to read the whole directory before running.
+- If CellProfiler hangs for a long time without starting, check if your input directory is set to a folder with a large number of files- CellProfiler may be trying to read the whole directory before running.  This can also happen if you are trying to load images that are very large.
+
+- Make sure if you are grouping based on multiple variables there are no spaces between them in your listing- ie "Metadata_Plate=Plate1,Metadata_Well=A01" is correct, "Metadata_Plate=Plate1, Metadata_Well=A01" is incorrect.  If you use the latter, you may get an error message that looks something along the lines of the below. 
+```
+Traceback (most recent call last):
+File "/usr/local/bin/cellprofiler", line 9, in <module>
+load_entry_point('CellProfiler', 'console_scripts', 'cellprofiler')()
+File "/usr/local/src/CellProfiler/cellprofiler/__main__.py", line 171, in main
+exit_code = run_pipeline_headless(options, args)
+File "/usr/local/src/CellProfiler/cellprofiler/__main__.py", line 708, in run_pipeline_headless
+groups = dict(kvs)
+ValueError: dictionary update sequence element #1 has length 1; 2 is required
+```
