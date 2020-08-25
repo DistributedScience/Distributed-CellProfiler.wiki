@@ -60,6 +60,7 @@ If you actually do want to overwrite files that were previously generated (such 
 
 * **CHECK_IF_DONE_BOOL:**  Whether or not to check the output folder before proceeding.  Case-insensitive.
 * **EXPECTED_NUMBER_FILES:**  How many files need to be in the output folder in order to mark a job as completed.
+* **MIN_FILE_SIZE_BYTES:** What is the minimal number of bytes an object should be to "count"? Useful when trying to detect jobs that may have exported smaller corrupted files vs larger, full-size files.
 
 ***
 
