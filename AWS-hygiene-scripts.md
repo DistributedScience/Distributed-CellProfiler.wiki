@@ -5,12 +5,14 @@ Python:
 ```python
 import boto3
 import time
+filterstring = 'MyProjectName'
 client = boto3.client('cloudwatch')
 NextToken='1'
 while NextToken != '':
   alarms = client.describe_alarms()['MetricAlarms']
   for eachalarm in alarms:
     if eachalarm['StateValue'] == 'INSUFFICIENT_DATA':
+      if filterstring in eachalarm['AlarmName']:
         client.delete_alarms(AlarmNames = [eachalarm['AlarmName']])
         time.sleep(1) #avoid throttling
   try:
