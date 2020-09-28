@@ -9,14 +9,14 @@ filterstring = 'MyProjectName'
 client = boto3.client('cloudwatch')
 NextToken='1'
 while NextToken != '':
-  alarms = client.describe_alarms()['MetricAlarms']
+  alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['MetricAlarms']
   for eachalarm in alarms:
     if eachalarm['StateValue'] == 'INSUFFICIENT_DATA':
       if filterstring in eachalarm['AlarmName']:
         client.delete_alarms(AlarmNames = [eachalarm['AlarmName']])
         time.sleep(1) #avoid throttling
   try:
-    NextToken = client.describe_alarms()['NextToken']
+    NextToken = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['NextToken']
   except KeyError:
     NextToken = ''
 ```
