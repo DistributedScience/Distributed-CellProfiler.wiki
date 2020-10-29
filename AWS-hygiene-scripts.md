@@ -7,18 +7,16 @@ import boto3
 import time
 filterstring = 'MyProjectName'
 client = boto3.client('cloudwatch')
-NextToken='1'
-while NextToken != '':
-  alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['MetricAlarms']
-  for eachalarm in alarms:
+alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')
+while True:
+  for eachalarm in alarms['MetricAlarms']:
     if eachalarm['StateValue'] == 'INSUFFICIENT_DATA':
       if filterstring in eachalarm['AlarmName']:
         client.delete_alarms(AlarmNames = [eachalarm['AlarmName']])
         time.sleep(1) #avoid throttling
-  try:
-    alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['NextToken']
-  except KeyError:
-    NextToken = ''
+  token = alarms['NextToken']
+  print(token)
+  alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA',NextToken=token)
 ```
 
 # Too many old empty log groups lying around?
