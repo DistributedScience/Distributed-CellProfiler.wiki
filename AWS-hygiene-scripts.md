@@ -16,7 +16,7 @@ while NextToken != '':
         client.delete_alarms(AlarmNames = [eachalarm['AlarmName']])
         time.sleep(1) #avoid throttling
   try:
-    NextToken = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['NextToken']
+    alarms = client.describe_alarms(AlarmTypes=['MetricAlarm'],StateValue='INSUFFICIENT_DATA')['NextToken']
   except KeyError:
     NextToken = ''
 ```
