@@ -21,7 +21,7 @@ Essentially all you need to run Distributed-CellProfiler is an AWS account and a
 The steps for actually running the Distributed-CellProfiler code are outlined in the [README](https://github.com/CellProfiler/Distributed-CellProfiler/blob/master/README.md), and details of the parameters you set in each step are on their respective Wiki pages ([Step 1: Config](https://github.com/CellProfiler/Distributed-CellProfiler/wiki/Step-1%3A--Configuration), [Step 2: Jobs](https://github.com/CellProfiler/Distributed-CellProfiler/wiki/Step-2%3A-Submit-jobs), [Step 3: Fleet](https://github.com/CellProfiler/Distributed-CellProfiler/wiki/Step-3%3A-Start-your-cluster)). We'll give an overview of what happens in AWS at each step here and explain what AWS does automatically once you have it set up.
 
 **Step 1**: In the Config file you set quite a number of specifics that are used by EC2, ECS, SQS, and in making Dockers.
-When you run `$ fab setup` to execute the Config, it does three major things:
+When you run `$ python run.py setup` to execute the Config, it does three major things:
 * Creates task definitions. These are found in ECS. They define the configuration of the Dockers and include the settings you gave for **CHECK_IF_DONE_BOOL**, **DOCKER_CORES**, **EXPECTED_NUMBER_FILES**, and **MEMORY**.
 * Makes a queue in SQS (it is empty at this point) and sets a dead-letter queue.
 * Makes a service in ECS which defines how many Dockers you want.
