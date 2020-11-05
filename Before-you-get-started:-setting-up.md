@@ -48,17 +48,7 @@ You will need the scripts in Distributed-CellProfiler locally available in your 
 </pre>
 
 ### 2.1.2 Python 2.7 or higher
-Most scripts are written in Python, so you need to make sure your control node runs it without trouble. The following instructions are useful to install Python in Ubuntu:
-
-<pre>
-    sudo apt-get update
-    sudo apt-get install build-essential checkinstall
-    sudo apt-get install python python-dev python-setuptools python-dev build-essential
-    sudo easy_install pip
-    sudo apt-get install fabric
-    pip install --upgrade setuptools
-</pre>
-
+Most scripts are written in Python and support Python 2.7 or Python 3
 After Python has been installed, you need to install the requirements for Distributed-CellProfiler following this steps:
 
 <pre>
@@ -77,22 +67,16 @@ The command line interface is the main mode of interaction between the local nod
 
 When running the last step, you will need to enter your AWS credentials.  Make sure to set the region correctly (ie us-west-1 or eu-east-1, not eu-west-2a), and set the default file type to json
 
-### 2.1.4 cloud-image-utils
-This package is used to create the boothook that will allow you to specify how much disk space the Docker container gets for temporary files.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many measurements are being output in a single job.
-<pre>
-    sudo apt-get install cloud-image-utils
-</pre>
-
-### 2.1.5 Parallel (optional)
-Parallel is an optional tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
+### 2.1.4 Parallel (optional)
+Parallel is an optional Linux tool that you can get installed in your control node for generating job files. There is another way of generating job files based on Python, so if you prefer to use that tool, installing parallel is optional.
 <pre>
     sudo apt-get install parallel
 </pre>
 
-### 2.1.6 s3fs-fuse (optional)
+### 2.1.5 s3fs-fuse (optional)
 [s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) allows you to mount your s3 bucket as a pseudo-file system.  It does not have all the performance of a real file system, but allows you to easily access all the files in your s3 bucket.  Follow the instructions at the link to mount your bucket.
 
-### 2.1.7 Create Control Node AMI (optional)
+### 2.1.6 Create Control Node AMI (optional)
 These tools can be installed in an EC2 instance running in AWS for simplicity of access and configuration. To login in an EC2 machine you need an ssh key that can be generated in the web console. Each time you launch an EC2 instance you have to confirm having this key (which is a pem file). This machine is needed only for submitting jobs, and does not have any special computational requirements, so you can use a micro instance to run basic scripts to proceed.  Once you've set up the other software (and gotten a job running, so you know everything is set up correctly), you can use Amazon's web console to set this up as an Amazon Machine Instance, or AMI, to replicate the current state of the hard drive that you can more easily create new control nodes.
 
 ## 2.2 Use a pre-made AMI

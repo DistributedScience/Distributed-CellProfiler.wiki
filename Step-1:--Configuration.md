@@ -1,6 +1,6 @@
 ## Overview
 
-The first step in setting up any job is editing the values in the config.py file.  Once the config file is created, simply type `fab setup` to set up your resources based on the configurations you've specified.
+The first step in setting up any job is editing the values in the config.py file.  Once the config file is created, simply type `python run.py setup` to set up your resources based on the configurations you've specified.
 
 ***
 
@@ -11,7 +11,7 @@ The first step in setting up any job is editing the values in the config.py file
 
 ***
 
-* **DOCKERHUB_TAG:** This is the encapsulated version of Distributed-CellProfiler your analyses will be running- the default listed in the unedited config.py file runs the current CellProfiler stable 2.2.0, though we hope to be able to add more CellProfiler versions in the future.  See [[Advanced configuration|Advanced-configuration:-adapting-Distributed-CellProfiler-to-suit-your-needs-better]] for information on creating your own version of the Distributed-CellProfiler Docker container.
+* **DOCKERHUB_TAG:** This is the encapsulated version of Distributed-CellProfiler your analyses will be running- the default listed in the unedited config.py file runs the current CellProfiler stable 4.0.6, though you can check out other tags [here](https://hub.docker.com/r/cellprofiler/distributed-cellprofiler/tags).  See [[Advanced configuration|Advanced-configuration:-adapting-Distributed-CellProfiler-to-suit-your-needs-better]] for information on creating your own version of the Distributed-CellProfiler Docker container.
 
 ***
 
@@ -25,7 +25,9 @@ These are settings that will allow your instances to be configured correctly and
 * **ECS_CLUSTER:** Which ECS cluster you'd like the jobs to go into.  All AWS accounts come with a "default" cluster, but you may add more clusters if you like.  Distinct clusters for each job are not necessary, but if you're running multiple analyses at once it can help avoid the wrong Docker containers (such as the ones for your "NuclearSegmentation_Drosophila" job) going to the wrong instances (such as the instances that are part of your "NuclearSegmentation_HeLa" spot fleet).  
 * **CLUSTER_MACHINES:** How many EC2 instances you want to have in your cluster.
 * **TASKS_PER_MACHINE:** How many Docker containers to place on each machine.
-* **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; you should otherwise choose a value greater than or equal to DOCKER_BASE_SIZE (see below)* TASKS_PER_MACHINE.
+* **MACHINE_TYPE:** A list of what type(s) of machines your spot fleet should contain.
+* **MACHINE_PRICE:** How much you're willing to pay per hour for each machine launched.
+* **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; if you have multiple Dockers running per machine, each Docker will have access to (EBS_VOL_SIZE/TASKS_PER_MACHINE)-2 GB of space.
 
 ***
 
@@ -34,7 +36,6 @@ These are settings that will allow your instances to be configured correctly and
 * **CPU_SHARES:** How many CPUs each Docker container may have.
 * **MEMORY:** How much memory each Docker container may have.
 * **SECONDS_TO_START:** The time each Docker core will wait before it starts another copy of CellProfiler.  This can safely be set to 0 for pipelines that don't require much memory or execute quickly; for slower and/or more memory intensive pipelines we advise you to space them out by roughly the length of your most memory intensive step to make sure CellProfiler doesn't crash due to lack of memory.
-* **DOCKER_BASE_SIZE:** The amount of hard disk space each Docker container is allowed to use.  As a default, each Docker container will use 10GB of disk space, which is often sufficient but can sometimes run out when many files and/or measurements are being output in a single job.
 
 ***
 
@@ -61,6 +62,9 @@ If you actually do want to overwrite files that were previously generated (such 
 * **CHECK_IF_DONE_BOOL:**  Whether or not to check the output folder before proceeding.  Case-insensitive.
 * **EXPECTED_NUMBER_FILES:**  How many files need to be in the output folder in order to mark a job as completed.
 * **MIN_FILE_SIZE_BYTES:** What is the minimal number of bytes an object should be to "count"? Useful when trying to detect jobs that may have exported smaller corrupted files vs larger, full-size files.
+* **NECESSARY_STRING:** This allows you to optionally set a string that must be included in your file to count towards the total in EXPECTED_NUMBER_FILES; this can be helpful if your pipeline puts out a mixture of images and CSVs, and you want to count only how many images produced, for example.
+
+### PLUGINS
 
 ***
 
@@ -68,16 +72,16 @@ If you actually do want to overwrite files that were previously generated (such 
 
 [[images/sample_DCP_config_1.png|alt="Sample_Distributed-CellProfiler_Configuration_1"]]
 
-This is an example of one possible configuration. It's a fairly large machine that is able to process 64 jobs at the same time. 
+This is an example of one possible configuration. It's a fairly large machine that is able to process 64 jobs at the same time.
 
 The Config settings for this example are:  
 **TASKS_PER_MACHINE** = 16  (number of Dockers)  
-**EBS_VOL_SIZE** = 165  
-  
+**EBS_VOL_SIZE** = 165
+**MACHINE_TYPE** = ['m4.16xlarge']  
+
 **DOCKER_CORES** = 4        (copies of CellProfiler to run inside a docker)  
 **CPU_SHARES** = 4096       (number of cores for each Docker * 1024)  
-**MEMORY** = 15000          (MB for each Docker)  
-**DOCKER_BASE_SIZE** = 10   (HD for each Docker)  
+**MEMORY** = 15000          (MB for each Docker)    
 
 [[images/sample_DCP_config_2.png|alt="Sample_Distributed-CellProfiler_Configuration_2"]]
 
@@ -86,8 +90,8 @@ This is an example of another possible configuration. When we run Distributed Ce
 The Config settings for this example are:  
 **TASKS_PER_MACHINE** = 1   (number of Dockers)  
 **EBS_VOL_SIZE** = 22  
-  
+**MACHINE_TYPE** = ['m4.xlarge']
+
 **DOCKER_CORES** = 4        (copies of CellProfiler to run inside a docker)  
 **CPU_SHARES** = 4096       (number of cores for each Docker * 1024)  
-**MEMORY** = 15000          (MB for each Docker)  
-**DOCKER_BASE_SIZE** = 20   (HD for each Docker)  
+**MEMORY** = 15000          (MB for each Docker)    

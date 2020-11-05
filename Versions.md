@@ -6,7 +6,33 @@ Previous release versions can be accessed at `bethcimini/distributed-cellprofile
 
 # Version History
 
-## 1.1.0 - Released 20170217, Updated 20170221 (bugfixes)
+## 2.0.0rc1 - Released 20201105
+
+* Remove requirement for boto and fabric, using only boto3
+* Add support for Python 3 and CellProfiler 4
+* Move cluster size, machine type, and machine price to the config file from the fleet file, eliminating mismatches between the two
+* Add the ability to filter only files with certain names when running CHECK_IF_DONE
+* Don't cancel a fleet over capacity errors
+* Add "cheapest" mode to the monitor, allowing you to run more cheaply (at possible expense of running more slowly)
+
+## 1.2.2 - Released 20201103
+
+* Allow pipelines using batch files to also designate an input output_top_directory
+* Add support for multiple LaunchData specifications
+* Add CellProfiler-plugins
+* Additional way to create job submissions with run_batch_general.py
+
+## 1.2.1 - Released 20200109, Updated through 20191002
+
+* Allow monitor to downscale machines when number of jobs < number of machines
+* Add a parameter to discount files when running CHECK_IF_DONE checks if less than a certain size
+
+## 1.2.0 - Released 20181108, Updated through 20200109
+
+* Improved compatibility with CellProfiler 2 and 3
+* Better handling of logging when using output_structure
+
+## 1.1.0 - Released 20170217, Updated 20170221 (bugfixes) - 20181018
 
 * Changes in this release:
 
