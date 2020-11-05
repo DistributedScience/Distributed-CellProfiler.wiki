@@ -2,7 +2,7 @@
 
 Distributed-CellProfiler works by breaking your analysis into a series of smaller jobs based on the metadata and groupings you've specified in your pipeline.  The choice of how to group your images is largely dependent on the details of your experiment- for example, pipelines to create [illumination correction functions](http://onlinelibrary.wiley.com/doi/10.1111/jmi.12178/full) are usually run on a per-plate basis, while pipelines with a large number of memory intensive measurement steps such as [CellPainting](http://www.nature.com/nprot/journal/v11/n9/full/nprot.2016.105.html) are grouped based on plate, well, and site so that each node only analyzes one site at a time.  
 
-Once you've decided on a grouping, you're ready to start configuring your job file. Once your job file is configured, simply use `python run.py submitJob files/{YourJobFile}.json` to send all the jobs to the SQS queue [[specified in your config file|Step-1:--Configuration]]. 
+Once you've decided on a grouping, you're ready to start configuring your job file. Once your job file is configured, simply use `python run.py submitJob files/{YourJobFile}.json` to send all the jobs to the SQS queue [[specified in your config file|Step-1:--Configuration]].
 
 ***
 
@@ -12,11 +12,11 @@ Once you've decided on a grouping, you're ready to start configuring your job fi
 
 Due to CellProfiler's image-loading mechanisms, experiments with >10,000 image sites can begin to suffer from decreased performance; breaking such experiments down into a number of smaller CSVs may increase your processing throughput.  
 
-If using LoadData, make sure your "Base image location" is set to "None" 
+If using LoadData, make sure your "Base image location" is set to "None"
 
 ***
 
-## Configuring your job file 
+## Configuring your job file
 
 * **pipeline:** The path to your pipeline file.
 * **data_file:** The path to your CSV.  At a minimum, this CSV should contain PathName_{NameOfChannel} and FileName_{NameOfChannel} columns for each of your channels, as well as Metadata_{PieceOfMetadata} for each kind of metadata being used to group your image sets.  You can create this CSV yourself via your favorite scripting language or by using the Images, Metadata, and NamesAndTypes modules in CellProfiler to generate image sets then using the Export->Image Set Listing command.  Some users have reported issues with using relative paths in the PathName columns; using absolute paths beginning with `/home/ubuntu/bucket/{relativepath}` may increase your odds of success.
@@ -26,16 +26,19 @@ If using LoadData, make sure your "Base image location" is set to "None"
 * **groups:** The list of all the groups of images you'd like to process.  For large numbers of groups, it may be helpful to create this list separately as a txt file you can then append into the jobs JSON file.  You may create this yourself in your favorite scripting language, but we've provided two additional tools to help you create and format this list:
     * batches.sh allows you to provide a list of all the individual metadata components (plates, columns, rows, etc); it then uses [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html) to create a formatted text file with all the possible combinations.  This approach is best when you have a large number of groups and the group structure is uniform.
 
-      Example: for a 3-96 well plate experiment where one is grouping by Plate and Well one would edit batches.sh to read: 
+      Example: for a 3-96 well plate experiment where one is grouping by Plate and Well one would edit batches.sh to read:
         `parallel echo '{\"Metadata\": \"Metadata_Plate={1},Metadata_Well={2}{3}\"},' ::: Plate 1 Plate 2 Plate 3 ::: A B C D E F G H ::: 01 02 03 04 05 06 07 08 09 10 11 12 | sort > batches.txt`      
 
-      
+
     * ManualMetadata.py takes a CSV and a list of metadata to group by and creates a text file containing the formatted list of all of the metadata groupings present in that particular CSV.  This approach works well for cases where the experiment structure is irregular (ie row B has cells in columns 2-11 but row C has cells in 1-12) but requires access to the CSV so may not be suitable when there are many CSVs or when the CSV is not present on the computer submitting the jobs to the queue.
 
-      Example: 
+      Example:
       <pre>
       $ python ManualMetadata.py pathtocsv/csvfile.csv "['Metadata_Plate','Metadata_Well']"
       </pre>
 
     * _(new in 1.1.0)_ As of 1.1.0, you may also use the list of groupings created by calling `cellprofiler --print-groups` from the command line (see [here](https://github.com/CellProfiler/CellProfiler/wiki/Adapting-CellProfiler-to-a-LIMS-environment#cmd) and [here](https://github.com/CellProfiler/Distributed-CellProfiler/issues/52) for more information).  Note that for job files that specify groupings in this way, the `output_structure` variable is NOT optional- it must be specified or an error will be returned.
 
+## Alternate job submission- run_batch_general
+
+As of Distributed-CellProfiler 1.2.2, we officially support an alternate second path besides `submitJobs` to create the list of jobs to create- the `run_batch_general` file.  This file essentially serves as a "shortcut" to run many common types of stereotyped experiments we run in our lab; essentially, if your data follows a regular structure (such as N rows, N columns, N grouping, a particular structure for output, etc), you may find it useful to take and modify this file for your own usage.  We recommend new users use the `submitJobs` pathway, as it will help users understand the kinds of information Distributed-CellProfiler needs in order to run properly, but once they are comfortable with it they may find run_batch_general helps them create jobs faster in the future.

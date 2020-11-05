@@ -13,6 +13,8 @@ Once the spot fleet is ready:
 * Distributed-CellProfiler will create the log groups (if they don't already exist) for your log streams to go in.  
 * Distributed-CellProfiler will ask AWS to place Docker containers onto the instances in your spot fleet.  Your job will begin shortly!
 
+**As of Distributed-CellProfiler2, many of the parameters that are most likely to vary run-to-run (such as the date, the number, and the type of machines) are now either set programmatically or in the config file, so you need not necessarily edit the fleet file between runs unless you want to change other parameters, such as AMI or subnet.**
+
 ***
 ## Configuring your spot fleet request
 Definition of many of these terms and explanations of many of the individual conifguration paramaters of spot fleets are covered [here](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet.html) and [here](http://docs.aws.amazon.com/cli/latest/reference/ec2/request-spot-fleet.html).  
@@ -24,15 +26,17 @@ Among the parameters you should/must update:
 
   * The KeyName used here should be the same used in your config file but **without** the `.pem` extension.
 
-* **ValidFrom and ValidTo:**  These should be set such that the current date is between them, and no more than 1 year apart.
-
-* **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances, and are both AWS region specific.  We use the Amazon ECS-Optimized Amazon Linux AMI; we have not yet tested the Linux 2 AMI.  If there is no template fleet file for your region, or the one here is too out-of-date, see below for instructions on configuring these options yourselves.
+* **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances, and are both AWS region specific.  We use the Amazon ECS-Optimized Amazon Linux AMI; but the Linux 2 AMI also seems to work in our limited testing.  If there is no template fleet file for your region, or the one here is too out-of-date, see below for instructions on configuring these options yourselves.
 If you have a good working configuration for a region that isn't represented or for a more up-to-date version of the AMI than we've had time to test, please feel free to create a pull request and we'll include it in the repo!
+
+## Parameters that must be configured in the spot fleet in Distributed-CellProfiler 1 (but not DCP2)
+
+* **ValidFrom and ValidTo:**  These should be set such that the current date is between them, and no more than 1 year apart.
 
 * **TargetCapacity:**  The number of instances you want.  
 * **InstanceType:** The type of instances you want.
 
-    **Note:** Make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
+    **Note:** In Distributed-CellProfiler 1.X you must make sure the TargetCapacity and InstanceType you designate here align with the specifications from your [[config file|Step-1:--Configuration]], or some or all of your Docker containers may not be placed and you may end up not fully utilizing the capabilities of the instances you're paying for.
 
 * **SpotPrice:** The maximum price per hour you're willing to pay for each instance.  AWS has a handy [price history tracker](https://console.aws.amazon.com/ec2sp/v1/spot/home) you can use to make a reasonable estimate of how much to bid.  If your jobs complete quickly and/or you don't need the data immediately you can reduce your bid accordingly; jobs that may take many hours to finish or that you need results from immediately may justify a higher bid.
 

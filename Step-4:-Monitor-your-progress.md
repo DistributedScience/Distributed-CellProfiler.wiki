@@ -38,4 +38,13 @@ If you choose to run the monitor script, Distributed-CellProfiler can be even mo
 
 ***
 
+## Cheapest mode
+
+As of DCP2.0, you can now run the monitor in an optional "cheapest" mode, which will downscale the number of requested machines (but not RUNNING machines) to one 15 minutes after the monitor is engaged.  You can engage cheapest mode by adding `True` as a final configurable parameter when starting the monitor, aka `python run.py monitor files/APP_NAMESpotFleetRequestId.json True`
+
+Cheapest mode is cheapest because it will remove all but 1 machine as soon as that machine crashes and/or runs out of jobs to do; this can save you money, particularly in multi-CPU Dockers running long CellProfiler jobs.  
+
+This mode is optional though, because running this way involves some inherent risks- if machines stall out due to processing errors, they will not be replaced, meaning your job will take overall longer.  If there is limited capacity for your requested configuration when you first start (aka you want 200 machines but AWS says it can currently only allocate you 50), running in normal mode more machines will be added if and when they become available; this will not happen in cheapest mode. Due to these risks, we have not changed the default behavior of Distributed-CellProfiler, but do now want to offer this mode as an option to those looking to minimize run costs.
+***
+
 Happy analyzing!
