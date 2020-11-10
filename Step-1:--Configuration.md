@@ -28,6 +28,7 @@ These are settings that will allow your instances to be configured correctly and
 * **MACHINE_TYPE:** A list of what type(s) of machines your spot fleet should contain.
 * **MACHINE_PRICE:** How much you're willing to pay per hour for each machine launched.
 * **EBS_VOL_SIZE:**  The size of the temporary hard drive associated with each EC2 instance.  The minimum allowed is 22; if you have multiple Dockers running per machine, each Docker will have access to (EBS_VOL_SIZE/TASKS_PER_MACHINE)-2 GB of space.
+* **DOWNLOAD_FILES** Whether or not to download the image files to the EBS volume before processing, as opposed to accessing them all from S3FS; this typically requires a larger EBS volume (depending on the size of your image sets, and how many sets are processed per group), but avoids occasional issues with S3FS that can crop up on longer runs.
 
 ***
 
