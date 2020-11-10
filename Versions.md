@@ -6,6 +6,9 @@ Previous release versions can be accessed at `bethcimini/distributed-cellprofile
 
 # Version History
 
+## 2.0.0rc2 - Released 20201110
+* Add optional ability to download files to EBS rather than reading from S3 (helpful for pipelines that access many files/image sets)
+
 ## 2.0.0rc1 - Released 20201105
 
 * Remove requirement for boto and fabric, using only boto3
