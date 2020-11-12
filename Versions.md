@@ -1,4 +1,4 @@
-The most current release can always be found at `cellprofiler/distributed-cellprofiler` Current version is 1.2.0.  Our current tag system is dcpversion_CellProfilerversion, e.g. 1.2.0_3.1.8
+The most current release can always be found at `cellprofiler/distributed-cellprofiler` Current version is 2.0.0.  Our current tag system is dcpversion_CellProfilerversion, e.g. 1.2.0_3.1.8
 
 Previous release versions can be accessed at `bethcimini/distributed-cellprofiler:versionnumber`
 
