@@ -52,6 +52,10 @@ Most scripts are written in Python and support Python 2.7 or Python 3
 After Python has been installed, you need to install the requirements for Distributed-CellProfiler following this steps:
 
 <pre>
+    sudo apt-get install python
+</pre>
+
+<pre>
     cd Distributed-CellProfiler/files
     sudo pip install -r requirements.txt
 </pre>
