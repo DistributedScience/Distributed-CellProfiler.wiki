@@ -47,13 +47,12 @@ You will need the scripts in Distributed-CellProfiler locally available in your 
     git pull
 </pre>
 
-### 2.1.2 Python 2.7 or higher
+### 2.1.2 Python 2.7 or higher and pip
 Most scripts are written in Python and support Python 2.7 or Python 3
-After Python has been installed, you need to install the requirements for Distributed-CellProfiler following this steps:
 
-<pre>
-    sudo apt-get install python
-</pre>
+Follow installation instructions for your platform to install python and, if needed, pip
+
+After Python has been installed, you need to install the requirements for Distributed-CellProfiler following this steps:
 
 <pre>
     cd Distributed-CellProfiler/files
