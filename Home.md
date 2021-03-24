@@ -52,7 +52,7 @@ Each container shares its individual resources among 4 copies of CellProfiler. E
 
 You can optionally stagger the start time of these 4 copies of CellProfiler, ensuring that the most memory- or disk-intensive steps aren't happening simultaneously, decreasing the likelihood of a crash.
 
-Read more about this and other configurations in [[Step 1: Configuration|Step-1%3A--Configuration]].
+Read more about this and other configurations in [Step 1: Configuration](https://github.com/CellProfiler/Distributed-CellProfiler/wiki/Step-1%3A--Configuration).
 
 # How do I determine my configuration?
 
