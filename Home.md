@@ -69,4 +69,4 @@ Feel free!  We're always looking for ways to improve.
 
 # Who made this?
 
-Distributed-CellProfiler is a project from the [Carpenter Lab](https://personal.broadinstitute.org/anne/index.html) at the Broad Institute in Cambridge, MA, USA.  
+Distributed-CellProfiler is a project from the Imaging Platform at the Broad Institute in Cambridge, MA, USA. It is maintained and updated by the [Cimini Lab](https://cimini-lab.broadinstitute.org) and was originally developed in what is now the [Carpenter-Singh Lab](https://carpenter-singh-lab.broadinstitute.org)
