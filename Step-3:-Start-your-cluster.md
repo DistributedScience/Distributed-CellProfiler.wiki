@@ -24,6 +24,8 @@ Among the parameters you should/must update:
 
 * **The IamFleetRole, IamInstanceProfile, KeyName, SubnetId, and Groups:** These are account specific and you will have configure these based on the [[previous setup work that you did|Before-you-get-started:-setting-up]].  Once you've created your first complete spot fleet request, you can save a copy as a local template so that you don't have to look these up every time.
 
+  * In the IamFleetRole and IamInstanceProfile, assuming you followed the naming strategy in Step0, all you need to do is replace the X's with your account ID. If you gave these different names, you should update those as well.
+  * For the SubnetId and Groups, you'll update the W's and Z's respectively with the IDs AWS generated for the things you made in Step0.
   * The KeyName used here should be the same used in your config file but **without** the `.pem` extension.
 
 * **ImageId and SnapshotId** These refer to the OS and pre-installed programming that will be used by your spot fleet instances, and are both AWS region specific.  We use the Amazon ECS-Optimized Amazon Linux AMI; but the Linux 2 AMI also seems to work in our limited testing.  If there is no template fleet file for your region, or the one here is too out-of-date, see below for instructions on configuring these options yourselves.
